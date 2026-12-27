@@ -1,0 +1,63 @@
+{
+  "smoke": false,
+  "n_samples_total": 48842,
+  "n_features_raw": 14,
+  "n_features_numeric": 6,
+  "n_features_categorical": 8,
+  "n_features_processed": 105,
+  "numeric_cols": [
+    "age",
+    "fnlwgt",
+    "education-num",
+    "capital-gain",
+    "capital-loss",
+    "hours-per-week"
+  ],
+  "categorical_cols": [
+    "workclass",
+    "education",
+    "marital-status",
+    "occupation",
+    "relationship",
+    "race",
+    "sex",
+    "native-country"
+  ],
+  "missing_before_imputation": {
+    "workclass": 2799,
+    "occupation": 2809,
+    "native-country": 857
+  },
+  "missing_after_imputation": 0,
+  "splits": {
+    "train": {
+      "counts": {
+        "0": 26008,
+        "1": 8181
+      },
+      "positive_rate": 0.239287,
+      "total": 34189
+    },
+    "val": {
+      "counts": {
+        "0": 5573,
+        "1": 1753
+      },
+      "positive_rate": 0.239285,
+      "total": 7326
+    },
+    "test": {
+      "counts": {
+        "0": 5574,
+        "1": 1753
+      },
+      "positive_rate": 0.239252,
+      "total": 7327
+    }
+  },
+  "ratios_requested": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  }
+}

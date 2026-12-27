@@ -1,0 +1,31 @@
+experiment_name: part1_mlp_sequential
+seed: 42
+device: auto
+data:
+  data_home: data/openml
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  batch_size: 256
+  smoke_size: 600
+model:
+  architecture: sequential
+  hidden_dims:
+  - 128
+  - 64
+  dropout: 0.2
+  num_classes: 2
+  init_strategy: xavier
+  normal_std: 0.01
+  constant_value: 1.0
+training:
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0
+  early_stopping_patience: 6
+  monitor: val_loss
+  mode: min
+  max_grad_norm: null
+smoke: false
+input_dim: 105
+resolved_epochs: 30

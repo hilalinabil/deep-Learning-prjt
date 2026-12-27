@@ -1,0 +1,156 @@
+{
+  "smoke": false,
+  "selected_experiment": "part1_mlp_init_xavier",
+  "selected_init": "xavier",
+  "selection_criterion": "val_loss (minimisation sur validation)",
+  "val_metrics": {
+    "accuracy": 0.8658203658203658,
+    "precision": 0.7583892617449665,
+    "recall": 0.6446092413006275,
+    "f1": 0.6968855997533149,
+    "confusion_matrix": [
+      [
+        5213,
+        360
+      ],
+      [
+        623,
+        1130
+      ]
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.8573768254401528,
+    "precision": 0.7379032258064516,
+    "recall": 0.6263548203080433,
+    "f1": 0.6775686516507251,
+    "confusion_matrix": [
+      [
+        5184,
+        390
+      ],
+      [
+        655,
+        1098
+      ]
+    ]
+  },
+  "baselines": {
+    "majority": {
+      "val": {
+        "accuracy": 0.7607152607152607,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            5573,
+            0
+          ],
+          [
+            1753,
+            0
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.760747918657022,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "confusion_matrix": [
+          [
+            5574,
+            0
+          ],
+          [
+            1753,
+            0
+          ]
+        ]
+      },
+      "num_parameters": 0
+    },
+    "logistic_regression": {
+      "val": {
+        "accuracy": 0.855992355992356,
+        "precision": 0.7464689265536724,
+        "recall": 0.602966343411295,
+        "f1": 0.6670874092773745,
+        "confusion_matrix": [
+          [
+            5214,
+            359
+          ],
+          [
+            696,
+            1057
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.851508120649652,
+        "precision": 0.7411167512690355,
+        "recall": 0.583000570450656,
+        "f1": 0.6526181353767561,
+        "confusion_matrix": [
+          [
+            5217,
+            357
+          ],
+          [
+            731,
+            1022
+          ]
+        ]
+      },
+      "num_parameters": 106
+    }
+  },
+  "reload_check": {
+    "checkpoint_path": "outputs/checkpoints/part1_mlp_init_xavier/best_model.pt",
+    "probe_size": 64,
+    "logits_bitwise_equal": true,
+    "preds_equal": true,
+    "max_abs_logit_diff": 0.0,
+    "model_device": "cuda:0",
+    "input_device": "cuda:0",
+    "output_device": "cuda:0"
+  },
+  "sequential_vs_custom_outputs_equal": true,
+  "sequential_vs_custom_max_abs_diff": 0.0,
+  "device_info": {
+    "device": "cuda:0",
+    "cuda_available": true,
+    "gpu_count": 1,
+    "torch_version": "2.6.0+cu124",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_mb": 3897.5
+  },
+  "symmetry_diagnostic": [
+    {
+      "strategy": "normal",
+      "loss_step0": 0.6931436061859131,
+      "weight_max_row_diff": 0.051560014486312866,
+      "grad_max_row_diff": 0.0002519801782909781,
+      "grad_norm_fc1": 0.0022793069947510958
+    },
+    {
+      "strategy": "constant",
+      "loss_step0": 0.6931472420692444,
+      "weight_max_row_diff": 0.0,
+      "grad_max_row_diff": 0.0,
+      "grad_norm_fc1": 0.0
+    },
+    {
+      "strategy": "xavier",
+      "loss_step0": 0.7272301912307739,
+      "weight_max_row_diff": 0.3165940046310425,
+      "grad_max_row_diff": 0.06310209631919861,
+      "grad_norm_fc1": 0.5458966493606567
+    }
+  ],
+  "best_checkpoint_path": "outputs/checkpoints/part1_mlp_init_xavier/best_model.pt",
+  "training_time_sec": 10.6686,
+  "num_parameters": 21954
+}

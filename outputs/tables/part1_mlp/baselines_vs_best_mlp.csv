@@ -1,0 +1,4 @@
+model,val_acc,val_precision,val_recall,val_f1,test_acc,test_precision,test_recall,test_f1,num_parameters
+Majoritaire,0.760715,0.0,0.0,0.0,0.760748,0.0,0.0,0.0,0
+Rég. logistique,0.855992,0.746469,0.602966,0.667087,0.851508,0.741117,0.583001,0.652618,106
+Meilleur MLP (xavier),0.86582,0.758389,0.644609,0.696886,0.857377,0.737903,0.626355,0.677569,21954
