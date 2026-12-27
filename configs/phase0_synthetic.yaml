@@ -1,0 +1,9 @@
+experiment_name: phase0_synthetic
+seed: 42
+device: auto
+training:
+  epochs: 20
+  batch_size: 32
+  learning_rate: 0.05
+  max_grad_norm: 1.0
+  early_stopping_patience: 5
