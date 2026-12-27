@@ -1,0 +1,7 @@
+experiment,role,factor,best_epoch,epochs_completed,best_val_loss,val_acc,val_f1_macro,num_parameters,training_time_sec
+part2_cnn_ref,improved_reference,Reference (ReLU + MaxPool),7,11,0.284102,0.8999,0.900435,61706,17.2135
+part2_ablation_no_padding,ablation,Padding (p1=0 vs p1=2),10,14,0.29433,0.8971,0.896237,44426,25.8959
+part2_ablation_stride2,ablation,Stride (s1=2 vs s1=1),15,15,0.366259,0.8672,0.864722,15626,16.8023
+part2_ablation_avgpool,ablation,Pooling (avg vs max),10,14,0.254342,0.9117,0.911867,61706,22.0451
+part2_ablation_more_filters,ablation,Filtres (12/32 vs 6/16),9,13,0.255772,0.9107,0.911235,117078,24.6118
+part2_ablation_1x1_conv,ablation,Conv 1x1 (avec vs sans),9,13,0.263739,0.9096,0.909111,61978,27.9891

@@ -1,0 +1,5 @@
+experiment,val_acc,test_acc,test_precision_macro,test_recall_macro,test_f1_macro,num_parameters,training_time_sec
+part2_lenet_baseline,0.879,0.8609,0.863057,0.8609,0.861419,61706,23.446
+part2_cnn_ref,0.8999,0.8898,0.892044,0.8898,0.890512,61706,17.2135
+part2_ablation_avgpool,0.9117,0.9023,0.903695,0.9023,0.902473,61706,22.0451
+part2_mlp_fashion,0.8978,0.8851,0.884983,0.8851,0.884788,235146,14.7181
