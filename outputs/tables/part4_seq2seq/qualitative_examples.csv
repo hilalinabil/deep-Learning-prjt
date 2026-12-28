@@ -1,0 +1,16 @@
+category,src_fr,ref_en,pred_greedy,pred_beam,bleu_greedy,bleu_beam,delta_beam,src_len
+réussite,je ne sais pas où est tom.,i don't know where tom is.,i don't know where tom is.,i don't know where tom is.,1.0,1.0,0.0,8
+réussite,je veux m'entretenir avec vous au sujet de ce rapport.,i want to talk to you about this report.,i want to talk to you about this report.,i want to talk to you about this report.,1.0,1.0,0.0,12
+réussite,voulez-vous cette chemise?,do you want this shirt?,do you want this shirt?,do you want this shirt?,1.0,1.0,0.0,4
+réussite,pourquoi n'avez-vous pas dit cela avant?,why didn't you say that before?,why didn't you say that before?,why didn't you say that before?,1.0,1.0,0.0,8
+réussite,tu peux t'asseoir.,you may sit.,you may sit.,you may sit.,1.0,1.0,0.0,5
+gain_beam,"la prochaine fois, vous ne serez pas aussi chanceuse.","next time, you won't be so lucky.","the bus will be determined on you, so not.","next time, you won't be so lucky.",0.1499,1.0,0.8501,11
+gain_beam,est-ce que ça veut dire quelque chose pour toi?,does that mean something to you?,is that that something that you want to try?,does that mean something to you?,0.1659,1.0,0.8341,10
+gain_beam,"cela ne t'affecte-t-il simplement pas, parfois?",doesn't it sometimes just get to you?,doesn't you really want to get you?,doesn't it sometimes just get to you?,0.251,1.0,0.749,9
+gain_beam,disposez-vous de suffisamment de temps?,do you have enough time?,are you having a good time?,do you have enough time?,0.2627,1.0,0.7373,6
+gain_beam,tom avait un couteau.,tom had a knife.,tom was a national father.,tom had a knife.,0.2627,1.0,0.7373,5
+erreur,n'interrompez pas!,don't interrupt.,don't.,don't.,0.0,0.0,0.0,4
+erreur,vous dramatisez.,you're overreacting.,you're.,you're.,0.0,0.0,0.0,3
+erreur,je suis tombée de l'échelle.,i fell off the ladder.,i'm interested.,i'm.,0.0002,0.0,-0.0002,7
+erreur,je suis affaiblie.,i'm wasted.,i'm.,i'm.,0.0,0.0,0.0,4
+erreur,il pèse soixante-dix kilos.,he weighs 70 kilos.,he.,he.,0.0,0.0,0.0,5

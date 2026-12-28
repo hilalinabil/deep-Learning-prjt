@@ -1,0 +1,25 @@
+experiment_name: part4_seq2seq_gru
+seed: 42
+device: auto
+data:
+  data_path: data/tatoeba/fra-eng/fra.txt
+  min_tokens: 2
+  max_tokens: 12
+  max_pairs: 25000
+  val_ratio: 0.1
+  test_ratio: 0.1
+  min_freq: 2
+  batch_size: 128
+model:
+  embed_dim: 128
+  hidden_size: 256
+  num_layers: 2
+  dropout: 0.2
+  teacher_forcing_ratio: 1.0
+training:
+  epochs: 25
+  learning_rate: 0.002
+  early_stopping_patience: 5
+  monitor: val_loss
+  mode: min
+  max_grad_norm: 1.0

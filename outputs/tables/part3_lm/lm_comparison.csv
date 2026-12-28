@@ -1,0 +1,7 @@
+model,cell_type,num_layers,max_grad_norm,best_epoch,epochs_completed,val_nll,val_perplexity,val_token_acc,test_nll,test_perplexity,test_token_acc,grad_norm_max_peak,num_parameters,training_time_sec,grad_norm_mean
+Bigramme (Laplace),ngram,0,n/a,0,0,5.1974,180.8,0.0,5.1969,180.7,0.0,0.0,0,0.0,
+part3_lm_rnn_noclip,rnn,1,None,6,10,3.2996,27.1,0.3746,3.2634,26.14,0.3722,1.7099,1977616,14.2044,0.561
+part3_lm_rnn_clip,rnn,1,1.0,8,12,3.2974,27.04,0.376,3.2705,26.33,0.3754,1.7083,1977616,17.9135,0.5638
+part3_lm_lstm,lstm,1,1.0,8,12,3.1412,23.13,0.3881,3.1029,22.26,0.3882,1.7923,2274064,18.8228,0.3088
+part3_lm_gru,gru,1,1.0,6,10,3.1761,23.95,0.3855,3.1407,23.12,0.3869,1.5177,2175248,15.4113,0.4026
+part3_lm_gru_2layer,gru,2,1.0,8,12,3.1686,23.77,0.387,3.1331,22.95,0.3893,1.6207,2570000,21.4927,0.4202

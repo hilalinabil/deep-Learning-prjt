@@ -1,0 +1,376 @@
+{
+  "smoke": false,
+  "selected_model": "part4_seq2seq_gru",
+  "best_beam_config": {
+    "beam_size": 5,
+    "alpha": 0.6,
+    "val_bleu": 0.2502850213879686
+  },
+  "test_greedy": {
+    "strategy": "greedy",
+    "beam_size": 1,
+    "alpha": 0.0,
+    "num_samples": 2500,
+    "bleu": 0.23803546699275804,
+    "p1": 0.6177682022685508,
+    "p2": 0.30223627738875086,
+    "p3": 0.18968555792598088,
+    "p4": 0.12378202814868279,
+    "bp": 0.9250722867320238,
+    "len_ratio": 0.9277441354576988,
+    "mean_pred_len": 6.312,
+    "mean_ref_len": 6.8036,
+    "decode_time_sec": 7.41,
+    "ms_per_sentence": 2.96
+  },
+  "test_beam": {
+    "strategy": "beam",
+    "beam_size": 5,
+    "alpha": 0.6,
+    "num_samples": 2500,
+    "bleu": 0.2556051868177388,
+    "p1": 0.6388780930172302,
+    "p2": 0.3275622198175916,
+    "p3": 0.21115156160183943,
+    "p4": 0.1451693851944793,
+    "bp": 0.9031801373956658,
+    "len_ratio": 0.9075783408783585,
+    "mean_pred_len": 6.1748,
+    "mean_ref_len": 6.8036,
+    "decode_time_sec": 26.24,
+    "ms_per_sentence": 10.5
+  },
+  "models_comparison": [
+    {
+      "experiment": "part4_seq2seq_gru",
+      "teacher_forcing_ratio": 1.0,
+      "best_epoch": 17,
+      "epochs_completed": 22,
+      "best_val_loss": 1.9369,
+      "val_ppl": 6.94,
+      "val_bleu_greedy_1k": 0.2391,
+      "num_parameters": 3583488,
+      "training_time_sec": 51.1109
+    },
+    {
+      "experiment": "part4_seq2seq_gru_tf05",
+      "teacher_forcing_ratio": 0.5,
+      "best_epoch": 20,
+      "epochs_completed": 25,
+      "best_val_loss": 2.0486,
+      "val_ppl": 7.76,
+      "val_bleu_greedy_1k": 0.2363,
+      "num_parameters": 3583488,
+      "training_time_sec": 83.5599
+    }
+  ],
+  "decoding_validation": [
+    {
+      "strategy": "greedy",
+      "beam_size": 1,
+      "alpha": 0.0,
+      "num_samples": 1000,
+      "bleu": 0.23911248794079004,
+      "p1": 0.6106882334284808,
+      "p2": 0.3013569543912552,
+      "p3": 0.19019972131908963,
+      "p4": 0.12330419053361472,
+      "bp": 0.9328893550755901,
+      "len_ratio": 0.9350437490731128,
+      "mean_pred_len": 6.305,
+      "mean_ref_len": 6.743,
+      "decode_time_sec": 2.937,
+      "ms_per_sentence": 2.94
+    },
+    {
+      "strategy": "beam",
+      "beam_size": 3,
+      "alpha": 0.0,
+      "num_samples": 1000,
+      "bleu": 0.24748979212902214,
+      "p1": 0.6383757696788152,
+      "p2": 0.3242164104611699,
+      "p3": 0.20878024444998752,
+      "p4": 0.14162806088682992,
+      "bp": 0.8848502262654492,
+      "len_ratio": 0.8909980720747441,
+      "mean_pred_len": 6.008,
+      "mean_ref_len": 6.743,
+      "decode_time_sec": 6.546,
+      "ms_per_sentence": 6.55
+    },
+    {
+      "strategy": "beam",
+      "beam_size": 3,
+      "alpha": 0.6,
+      "num_samples": 1000,
+      "bleu": 0.24863789221048524,
+      "p1": 0.6251010836163675,
+      "p2": 0.31738375458228824,
+      "p3": 0.2036815682524504,
+      "p4": 0.13596491228070176,
+      "bp": 0.9132484313537321,
+      "len_ratio": 0.9168026101141925,
+      "mean_pred_len": 6.182,
+      "mean_ref_len": 6.743,
+      "decode_time_sec": 6.333,
+      "ms_per_sentence": 6.33
+    },
+    {
+      "strategy": "beam",
+      "beam_size": 3,
+      "alpha": 1.0,
+      "num_samples": 1000,
+      "bleu": 0.24795534301972816,
+      "p1": 0.6127866792334276,
+      "p2": 0.3097279165113679,
+      "p3": 0.1962895098488319,
+      "p4": 0.1286688407945449,
+      "bp": 0.9423417538742092,
+      "len_ratio": 0.9439418656384398,
+      "mean_pred_len": 6.365,
+      "mean_ref_len": 6.743,
+      "decode_time_sec": 6.266,
+      "ms_per_sentence": 6.27
+    },
+    {
+      "strategy": "beam",
+      "beam_size": 5,
+      "alpha": 0.6,
+      "num_samples": 1000,
+      "bleu": 0.2502850213879686,
+      "p1": 0.6241708461414011,
+      "p2": 0.31962941517081644,
+      "p3": 0.20617077254245395,
+      "p4": 0.13734713076199437,
+      "bp": 0.9129261182477187,
+      "len_ratio": 0.9165060062286816,
+      "mean_pred_len": 6.18,
+      "mean_ref_len": 6.743,
+      "decode_time_sec": 10.762,
+      "ms_per_sentence": 10.76
+    }
+  ],
+  "bleu_by_length_greedy": [
+    {
+      "length_bucket": "2–4",
+      "count": 192,
+      "bleu": 0.2644
+    },
+    {
+      "length_bucket": "5–7",
+      "count": 1076,
+      "bleu": 0.267
+    },
+    {
+      "length_bucket": "8–9",
+      "count": 709,
+      "bleu": 0.2328
+    },
+    {
+      "length_bucket": "10–12",
+      "count": 523,
+      "bleu": 0.2069
+    }
+  ],
+  "bleu_by_length_beam": [
+    {
+      "length_bucket": "2–4",
+      "count": 192,
+      "bleu": 0.2768
+    },
+    {
+      "length_bucket": "5–7",
+      "count": 1076,
+      "bleu": 0.2832
+    },
+    {
+      "length_bucket": "8–9",
+      "count": 709,
+      "bleu": 0.2494
+    },
+    {
+      "length_bucket": "10–12",
+      "count": 523,
+      "bleu": 0.2279
+    }
+  ],
+  "qualitative_examples": [
+    {
+      "category": "réussite",
+      "src_fr": "je ne sais pas où est tom.",
+      "ref_en": "i don't know where tom is.",
+      "pred_greedy": "i don't know where tom is.",
+      "pred_beam": "i don't know where tom is.",
+      "bleu_greedy": 1.0,
+      "bleu_beam": 1.0,
+      "delta_beam": 0.0,
+      "src_len": 8
+    },
+    {
+      "category": "réussite",
+      "src_fr": "je veux m'entretenir avec vous au sujet de ce rapport.",
+      "ref_en": "i want to talk to you about this report.",
+      "pred_greedy": "i want to talk to you about this report.",
+      "pred_beam": "i want to talk to you about this report.",
+      "bleu_greedy": 1.0,
+      "bleu_beam": 1.0,
+      "delta_beam": 0.0,
+      "src_len": 12
+    },
+    {
+      "category": "réussite",
+      "src_fr": "voulez-vous cette chemise?",
+      "ref_en": "do you want this shirt?",
+      "pred_greedy": "do you want this shirt?",
+      "pred_beam": "do you want this shirt?",
+      "bleu_greedy": 1.0,
+      "bleu_beam": 1.0,
+      "delta_beam": 0.0,
+      "src_len": 4
+    },
+    {
+      "category": "réussite",
+      "src_fr": "pourquoi n'avez-vous pas dit cela avant?",
+      "ref_en": "why didn't you say that before?",
+      "pred_greedy": "why didn't you say that before?",
+      "pred_beam": "why didn't you say that before?",
+      "bleu_greedy": 1.0,
+      "bleu_beam": 1.0,
+      "delta_beam": 0.0,
+      "src_len": 8
+    },
+    {
+      "category": "réussite",
+      "src_fr": "tu peux t'asseoir.",
+      "ref_en": "you may sit.",
+      "pred_greedy": "you may sit.",
+      "pred_beam": "you may sit.",
+      "bleu_greedy": 1.0,
+      "bleu_beam": 1.0,
+      "delta_beam": 0.0,
+      "src_len": 5
+    },
+    {
+      "category": "gain_beam",
+      "src_fr": "la prochaine fois, vous ne serez pas aussi chanceuse.",
+      "ref_en": "next time, you won't be so lucky.",
+      "pred_greedy": "the bus will be determined on you, so not.",
+      "pred_beam": "next time, you won't be so lucky.",
+      "bleu_greedy": 0.1499,
+      "bleu_beam": 1.0,
+      "delta_beam": 0.8501,
+      "src_len": 11
+    },
+    {
+      "category": "gain_beam",
+      "src_fr": "est-ce que ça veut dire quelque chose pour toi?",
+      "ref_en": "does that mean something to you?",
+      "pred_greedy": "is that that something that you want to try?",
+      "pred_beam": "does that mean something to you?",
+      "bleu_greedy": 0.1659,
+      "bleu_beam": 1.0,
+      "delta_beam": 0.8341,
+      "src_len": 10
+    },
+    {
+      "category": "gain_beam",
+      "src_fr": "cela ne t'affecte-t-il simplement pas, parfois?",
+      "ref_en": "doesn't it sometimes just get to you?",
+      "pred_greedy": "doesn't you really want to get you?",
+      "pred_beam": "doesn't it sometimes just get to you?",
+      "bleu_greedy": 0.251,
+      "bleu_beam": 1.0,
+      "delta_beam": 0.749,
+      "src_len": 9
+    },
+    {
+      "category": "gain_beam",
+      "src_fr": "disposez-vous de suffisamment de temps?",
+      "ref_en": "do you have enough time?",
+      "pred_greedy": "are you having a good time?",
+      "pred_beam": "do you have enough time?",
+      "bleu_greedy": 0.2627,
+      "bleu_beam": 1.0,
+      "delta_beam": 0.7373,
+      "src_len": 6
+    },
+    {
+      "category": "gain_beam",
+      "src_fr": "tom avait un couteau.",
+      "ref_en": "tom had a knife.",
+      "pred_greedy": "tom was a national father.",
+      "pred_beam": "tom had a knife.",
+      "bleu_greedy": 0.2627,
+      "bleu_beam": 1.0,
+      "delta_beam": 0.7373,
+      "src_len": 5
+    },
+    {
+      "category": "erreur",
+      "src_fr": "n'interrompez pas!",
+      "ref_en": "don't interrupt.",
+      "pred_greedy": "don't.",
+      "pred_beam": "don't.",
+      "bleu_greedy": 0.0,
+      "bleu_beam": 0.0,
+      "delta_beam": 0.0,
+      "src_len": 4
+    },
+    {
+      "category": "erreur",
+      "src_fr": "vous dramatisez.",
+      "ref_en": "you're overreacting.",
+      "pred_greedy": "you're.",
+      "pred_beam": "you're.",
+      "bleu_greedy": 0.0,
+      "bleu_beam": 0.0,
+      "delta_beam": 0.0,
+      "src_len": 3
+    },
+    {
+      "category": "erreur",
+      "src_fr": "je suis tombée de l'échelle.",
+      "ref_en": "i fell off the ladder.",
+      "pred_greedy": "i'm interested.",
+      "pred_beam": "i'm.",
+      "bleu_greedy": 0.0002,
+      "bleu_beam": 0.0,
+      "delta_beam": -0.0002,
+      "src_len": 7
+    },
+    {
+      "category": "erreur",
+      "src_fr": "je suis affaiblie.",
+      "ref_en": "i'm wasted.",
+      "pred_greedy": "i'm.",
+      "pred_beam": "i'm.",
+      "bleu_greedy": 0.0,
+      "bleu_beam": 0.0,
+      "delta_beam": 0.0,
+      "src_len": 4
+    },
+    {
+      "category": "erreur",
+      "src_fr": "il pèse soixante-dix kilos.",
+      "ref_en": "he weighs 70 kilos.",
+      "pred_greedy": "he.",
+      "pred_beam": "he.",
+      "bleu_greedy": 0.0,
+      "bleu_beam": 0.0,
+      "delta_beam": 0.0,
+      "src_len": 5
+    }
+  ],
+  "best_checkpoint_path": "outputs/checkpoints/part4_seq2seq_gru/best_model.pt",
+  "num_parameters": 3583488,
+  "training_time_sec": 51.1109,
+  "device_info": {
+    "device": "cuda:0",
+    "cuda_available": true,
+    "gpu_count": 1,
+    "torch_version": "2.6.0+cu124",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_mb": 3897.5
+  }
+}

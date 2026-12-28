@@ -1,0 +1,10 @@
+{
+  "nll": 3.2973542664352453,
+  "perplexity": 27.041000911167814,
+  "token_accuracy": 0.37597762715077976,
+  "num_tokens": 21097.0,
+  "experiment": "part3_lm_rnn_clip",
+  "cell_type": "rnn",
+  "num_layers": 1,
+  "max_grad_norm": 1.0
+}

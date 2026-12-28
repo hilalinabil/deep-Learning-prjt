@@ -1,0 +1,52 @@
+{
+  "data_path": "data/tatoeba/fra-eng/fra.txt",
+  "raw_lines": 167130,
+  "unique_filtered_pairs": 143540,
+  "selected_pairs": 25000,
+  "min_tokens": 2,
+  "max_tokens": 12,
+  "seed": 42,
+  "mean_fr_len": 7.47,
+  "mean_en_len": 6.77,
+  "smoke": false,
+  "n_train": 20000,
+  "n_val": 2500,
+  "n_test": 2500,
+  "num_steps": 13,
+  "min_freq": 2,
+  "batch_size": 128,
+  "special_tokens": [
+    "<pad>",
+    "<bos>",
+    "<eos>",
+    "<unk>"
+  ],
+  "src_vocab_size": 4880,
+  "tgt_vocab_size": 3584,
+  "src_unk_rate_val": 0.0543,
+  "src_unk_rate_test": 0.0513,
+  "tgt_unk_rate_val": 0.0356,
+  "tgt_unk_rate_test": 0.0312,
+  "sample_pairs": [
+    {
+      "fr": "il a été condamné pour conduite en état d'ivresse.",
+      "en": "he was punished for drunken driving."
+    },
+    {
+      "fr": "il a rasé sa moustache.",
+      "en": "he shaved his mustache off."
+    },
+    {
+      "fr": "je suis libre aujourd'hui.",
+      "en": "i'm free today."
+    },
+    {
+      "fr": "j'ai entendu un drôle de bruit.",
+      "en": "i heard a funny noise."
+    },
+    {
+      "fr": "pourquoi vous êtes-vous détournée lorsque vous l'avez rencontré?",
+      "en": "why did you turn away when you met him?"
+    }
+  ]
+}
