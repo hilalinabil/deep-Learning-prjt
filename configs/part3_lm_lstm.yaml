@@ -1,0 +1,26 @@
+experiment_name: part3_lm_lstm
+seed: 42
+device: auto
+data:
+  data_path: data/tatoeba/fra-eng/fra.txt
+  min_tokens: 2
+  max_tokens: 12
+  max_pairs: 25000
+  val_ratio: 0.1
+  test_ratio: 0.1
+  min_freq: 2
+  batch_size: 128
+model:
+  cell_type: lstm
+  embed_dim: 128
+  hidden_size: 256
+  num_layers: 1
+  dropout: 0.2
+training:
+  epochs: 20
+  learning_rate: 0.003
+  early_stopping_patience: 4
+  monitor: val_loss
+  mode: min
+  max_grad_norm: 1.0
+  log_step_grads: true

@@ -1,0 +1,10 @@
+{
+  "nll": 3.168601384008982,
+  "perplexity": 23.77421010247775,
+  "token_accuracy": 0.38697445134379294,
+  "num_tokens": 21097.0,
+  "experiment": "part3_lm_gru_2layer",
+  "cell_type": "gru",
+  "num_layers": 2,
+  "max_grad_norm": 1.0
+}

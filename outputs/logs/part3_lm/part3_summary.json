@@ -1,0 +1,235 @@
+{
+  "smoke": false,
+  "selected_model": "part3_lm_lstm",
+  "selection_criterion": "val_perplexity (minimisation sur validation)",
+  "val_metrics": {
+    "nll": 3.1412278064287134,
+    "perplexity": 23.132251356748213,
+    "token_accuracy": 0.38806465374223825,
+    "num_tokens": 21097.0,
+    "experiment": "part3_lm_lstm",
+    "cell_type": "lstm",
+    "num_layers": 1,
+    "max_grad_norm": 1.0
+  },
+  "test_metrics": {
+    "nll": 3.1029152934112942,
+    "perplexity": 22.26275924376955,
+    "token_accuracy": 0.3882270497547302,
+    "num_tokens": 21405.0
+  },
+  "bigram_val": {
+    "nll": 5.197385835007665,
+    "perplexity": 180.7989851814138,
+    "num_tokens": 21097.0
+  },
+  "bigram_test": {
+    "nll": 5.196862314316937,
+    "perplexity": 180.70435794362837,
+    "num_tokens": 21405.0
+  },
+  "best_checkpoint_path": "outputs/checkpoints/part3_lm_lstm/best_model.pt",
+  "num_parameters": 2274064,
+  "training_time_sec": 18.8228,
+  "all_models": [
+    {
+      "model": "Bigramme (Laplace)",
+      "cell_type": "ngram",
+      "num_layers": 0,
+      "max_grad_norm": "n/a",
+      "best_epoch": 0,
+      "epochs_completed": 0,
+      "val_nll": 5.1974,
+      "val_perplexity": 180.8,
+      "val_token_acc": 0.0,
+      "test_nll": 5.1969,
+      "test_perplexity": 180.7,
+      "test_token_acc": 0.0,
+      "grad_norm_max_peak": 0.0,
+      "num_parameters": 0,
+      "training_time_sec": 0.0
+    },
+    {
+      "model": "part3_lm_rnn_noclip",
+      "cell_type": "rnn",
+      "num_layers": 1,
+      "max_grad_norm": "None",
+      "best_epoch": 6,
+      "epochs_completed": 10,
+      "val_nll": 3.2996,
+      "val_perplexity": 27.1,
+      "val_token_acc": 0.3746,
+      "test_nll": 3.2634,
+      "test_perplexity": 26.14,
+      "test_token_acc": 0.3722,
+      "grad_norm_mean": 0.561,
+      "grad_norm_max_peak": 1.7099,
+      "num_parameters": 1977616,
+      "training_time_sec": 14.2044
+    },
+    {
+      "model": "part3_lm_rnn_clip",
+      "cell_type": "rnn",
+      "num_layers": 1,
+      "max_grad_norm": "1.0",
+      "best_epoch": 8,
+      "epochs_completed": 12,
+      "val_nll": 3.2974,
+      "val_perplexity": 27.04,
+      "val_token_acc": 0.376,
+      "test_nll": 3.2705,
+      "test_perplexity": 26.33,
+      "test_token_acc": 0.3754,
+      "grad_norm_mean": 0.5638,
+      "grad_norm_max_peak": 1.7083,
+      "num_parameters": 1977616,
+      "training_time_sec": 17.9135
+    },
+    {
+      "model": "part3_lm_lstm",
+      "cell_type": "lstm",
+      "num_layers": 1,
+      "max_grad_norm": "1.0",
+      "best_epoch": 8,
+      "epochs_completed": 12,
+      "val_nll": 3.1412,
+      "val_perplexity": 23.13,
+      "val_token_acc": 0.3881,
+      "test_nll": 3.1029,
+      "test_perplexity": 22.26,
+      "test_token_acc": 0.3882,
+      "grad_norm_mean": 0.3088,
+      "grad_norm_max_peak": 1.7923,
+      "num_parameters": 2274064,
+      "training_time_sec": 18.8228
+    },
+    {
+      "model": "part3_lm_gru",
+      "cell_type": "gru",
+      "num_layers": 1,
+      "max_grad_norm": "1.0",
+      "best_epoch": 6,
+      "epochs_completed": 10,
+      "val_nll": 3.1761,
+      "val_perplexity": 23.95,
+      "val_token_acc": 0.3855,
+      "test_nll": 3.1407,
+      "test_perplexity": 23.12,
+      "test_token_acc": 0.3869,
+      "grad_norm_mean": 0.4026,
+      "grad_norm_max_peak": 1.5177,
+      "num_parameters": 2175248,
+      "training_time_sec": 15.4113
+    },
+    {
+      "model": "part3_lm_gru_2layer",
+      "cell_type": "gru",
+      "num_layers": 2,
+      "max_grad_norm": "1.0",
+      "best_epoch": 8,
+      "epochs_completed": 12,
+      "val_nll": 3.1686,
+      "val_perplexity": 23.77,
+      "val_token_acc": 0.387,
+      "test_nll": 3.1331,
+      "test_perplexity": 22.95,
+      "test_token_acc": 0.3893,
+      "grad_norm_mean": 0.4202,
+      "grad_norm_max_peak": 1.6207,
+      "num_parameters": 2570000,
+      "training_time_sec": 21.4927
+    }
+  ],
+  "generation_samples": [
+    {
+      "prompt": "je suis",
+      "greedy": "je suis désolé, je ne vous ai pas vue.",
+      "sampled_t08": "je suis désolé de ne pas avoir répondu à tom d'être en train"
+    },
+    {
+      "prompt": "il fait",
+      "greedy": "il fait sombre.",
+      "sampled_t08": "il fait de la réaction de la vie."
+    },
+    {
+      "prompt": "nous avons",
+      "greedy": "nous avons tous besoin de l'aide.",
+      "sampled_t08": "nous avons une expérience de fois."
+    },
+    {
+      "prompt": "c'est",
+      "greedy": "c'est un bon endroit.",
+      "sampled_t08": "c'est un peu plus fort."
+    },
+    {
+      "prompt": "vous pouvez",
+      "greedy": "vous pouvez choisir le faire.",
+      "sampled_t08": "vous pouvez manger la lumière."
+    },
+    {
+      "prompt": "j'ai",
+      "greedy": "j'ai été blessé par un essaim de café.",
+      "sampled_t08": "j'ai rendu visite dans une heure."
+    }
+  ],
+  "dataset_stats": {
+    "data_path": "data/tatoeba/fra-eng/fra.txt",
+    "raw_lines": 167130,
+    "unique_filtered_pairs": 143540,
+    "selected_pairs": 25000,
+    "min_tokens": 2,
+    "max_tokens": 12,
+    "seed": 42,
+    "mean_fr_len": 7.47,
+    "mean_en_len": 6.77,
+    "smoke": false,
+    "n_train": 20000,
+    "n_val": 2500,
+    "n_test": 2500,
+    "num_steps": 13,
+    "min_freq": 2,
+    "batch_size": 128,
+    "special_tokens": [
+      "<pad>",
+      "<bos>",
+      "<eos>",
+      "<unk>"
+    ],
+    "src_vocab_size": 4880,
+    "tgt_vocab_size": 3584,
+    "src_unk_rate_val": 0.0543,
+    "src_unk_rate_test": 0.0513,
+    "tgt_unk_rate_val": 0.0356,
+    "tgt_unk_rate_test": 0.0312,
+    "sample_pairs": [
+      {
+        "fr": "il a été condamné pour conduite en état d'ivresse.",
+        "en": "he was punished for drunken driving."
+      },
+      {
+        "fr": "il a rasé sa moustache.",
+        "en": "he shaved his mustache off."
+      },
+      {
+        "fr": "je suis libre aujourd'hui.",
+        "en": "i'm free today."
+      },
+      {
+        "fr": "j'ai entendu un drôle de bruit.",
+        "en": "i heard a funny noise."
+      },
+      {
+        "fr": "pourquoi vous êtes-vous détournée lorsque vous l'avez rencontré?",
+        "en": "why did you turn away when you met him?"
+      }
+    ]
+  },
+  "device_info": {
+    "device": "cuda:0",
+    "cuda_available": true,
+    "gpu_count": 1,
+    "torch_version": "2.6.0+cu124",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_mb": 3897.5
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "nll": 3.1412278064287134,
+  "perplexity": 23.132251356748213,
+  "token_accuracy": 0.38806465374223825,
+  "num_tokens": 21097.0,
+  "experiment": "part3_lm_lstm",
+  "cell_type": "lstm",
+  "num_layers": 1,
+  "max_grad_norm": 1.0
+}
