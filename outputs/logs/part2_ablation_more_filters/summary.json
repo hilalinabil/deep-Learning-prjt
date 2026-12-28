@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "smoke": false,
+  "epochs_completed": 13,
+  "epochs_requested": 15,
+  "best_epoch": 9,
+  "monitor": "val_loss",
+  "mode": "min",
+  "best_score": 0.25577188687324526,
+  "training_time_sec": 24.6118,
+  "num_parameters_trainable": 117078,
+  "num_parameters_total": 117078,
+  "max_grad_norm": null,
+  "early_stopping_patience": 4,
+  "device_info": {
+    "device": "cuda:0",
+    "cuda_available": true,
+    "gpu_count": 1,
+    "torch_version": "2.6.0+cu124",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_mb": 3897.5
+  }
+}

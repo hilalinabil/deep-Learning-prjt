@@ -1,0 +1,29 @@
+experiment_name: part2_ablation_avgpool
+role: ablation
+ablation_factor: Pooling (avg vs max)
+seed: 42
+device: auto
+data:
+  data_dir: data/fashion_mnist
+  val_size: 10000
+  batch_size: 128
+model:
+  type: cnn
+  num_classes: 10
+  init_strategy: kaiming
+  c1: 6
+  c2: 16
+  padding1: 2
+  padding2: 0
+  stride1: 1
+  stride2: 1
+  pool_type: avg
+  activation: relu
+  use_1x1: false
+training:
+  epochs: 15
+  learning_rate: 0.001
+  early_stopping_patience: 4
+  monitor: val_loss
+  mode: min
+  max_grad_norm: null

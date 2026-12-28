@@ -1,0 +1,5 @@
+experiment,architecture,init_strategy,best_epoch,epochs_completed,best_val_loss,val_acc,val_precision,val_recall,val_f1,num_parameters,training_time_sec,reload_bitwise_equal,max_abs_logit_diff
+part1_mlp_init_normal,custom,normal,15,21,0.299995,0.863909,0.755405,0.637764,0.691618,21954,13.8903,True,0.0
+part1_mlp_init_constant,custom,constant,30,30,0.345966,0.853262,0.712673,0.648032,0.678817,21954,19.1085,True,0.0
+part1_mlp_init_xavier,custom,xavier,13,19,0.299605,0.86582,0.758389,0.644609,0.696886,21954,10.6686,True,0.0
+part1_mlp_sequential,sequential,xavier,9,15,0.299328,0.864046,0.750165,0.647461,0.69504,21954,8.1515,True,0.0

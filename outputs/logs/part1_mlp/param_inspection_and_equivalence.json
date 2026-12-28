@@ -1,0 +1,296 @@
+{
+  "outputs_equal": true,
+  "max_abs_diff": 0.0,
+  "seq_param_count": 21954,
+  "custom_param_count": 21954,
+  "seq_inspection": {
+    "total_parameters": 21954,
+    "named_parameters": [
+      {
+        "name": "0.weight",
+        "shape": [
+          128,
+          105
+        ],
+        "numel": 13440,
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "requires_grad": true,
+        "mean": -0.0003086710930801928,
+        "std": 0.05624489486217499,
+        "min": -0.09757933765649796,
+        "max": 0.09757773578166962,
+        "has_grad": false
+      },
+      {
+        "name": "0.bias",
+        "shape": [
+          128
+        ],
+        "numel": 128,
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "requires_grad": true,
+        "mean": -0.00010790606029331684,
+        "std": 0.05794789269566536,
+        "min": -0.0975528284907341,
+        "max": 0.09570128470659256,
+        "has_grad": false
+      },
+      {
+        "name": "3.weight",
+        "shape": [
+          64,
+          128
+        ],
+        "numel": 8192,
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "requires_grad": true,
+        "mean": -0.00027041271096095443,
+        "std": 0.051231998950242996,
+        "min": -0.08838795870542526,
+        "max": 0.08838468790054321,
+        "has_grad": false
+      },
+      {
+        "name": "3.bias",
+        "shape": [
+          64
+        ],
+        "numel": 64,
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "requires_grad": true,
+        "mean": 0.008596805855631828,
+        "std": 0.05231798440217972,
+        "min": -0.08819331228733063,
+        "max": 0.08793099969625473,
+        "has_grad": false
+      },
+      {
+        "name": "6.weight",
+        "shape": [
+          2,
+          64
+        ],
+        "numel": 128,
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "requires_grad": true,
+        "mean": 0.0029834401793777943,
+        "std": 0.07376331835985184,
+        "min": -0.12457279860973358,
+        "max": 0.12240028381347656,
+        "has_grad": false
+      },
+      {
+        "name": "6.bias",
+        "shape": [
+          2
+        ],
+        "numel": 2,
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "requires_grad": true,
+        "mean": -0.09163016825914383,
+        "std": 0.031706906855106354,
+        "min": -0.12333707511425018,
+        "max": -0.059923261404037476,
+        "has_grad": false
+      }
+    ],
+    "state_dict_entries": [
+      {
+        "key": "0.weight",
+        "shape": [
+          128,
+          105
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "0.bias",
+        "shape": [
+          128
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "3.weight",
+        "shape": [
+          64,
+          128
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "3.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "6.weight",
+        "shape": [
+          2,
+          64
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "6.bias",
+        "shape": [
+          2
+        ],
+        "dtype": "torch.float32"
+      }
+    ]
+  },
+  "custom_inspection": {
+    "total_parameters": 21954,
+    "named_parameters": [
+      {
+        "name": "hidden_layers.0.weight",
+        "shape": [
+          128,
+          105
+        ],
+        "numel": 13440,
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "requires_grad": true,
+        "mean": -0.0003086710930801928,
+        "std": 0.05624489486217499,
+        "min": -0.09757933765649796,
+        "max": 0.09757773578166962,
+        "has_grad": false
+      },
+      {
+        "name": "hidden_layers.0.bias",
+        "shape": [
+          128
+        ],
+        "numel": 128,
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "requires_grad": true,
+        "mean": -0.00010790606029331684,
+        "std": 0.05794789269566536,
+        "min": -0.0975528284907341,
+        "max": 0.09570128470659256,
+        "has_grad": false
+      },
+      {
+        "name": "hidden_layers.1.weight",
+        "shape": [
+          64,
+          128
+        ],
+        "numel": 8192,
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "requires_grad": true,
+        "mean": -0.00027041271096095443,
+        "std": 0.051231998950242996,
+        "min": -0.08838795870542526,
+        "max": 0.08838468790054321,
+        "has_grad": false
+      },
+      {
+        "name": "hidden_layers.1.bias",
+        "shape": [
+          64
+        ],
+        "numel": 64,
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "requires_grad": true,
+        "mean": 0.008596805855631828,
+        "std": 0.05231798440217972,
+        "min": -0.08819331228733063,
+        "max": 0.08793099969625473,
+        "has_grad": false
+      },
+      {
+        "name": "output.weight",
+        "shape": [
+          2,
+          64
+        ],
+        "numel": 128,
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "requires_grad": true,
+        "mean": 0.0029834401793777943,
+        "std": 0.07376331835985184,
+        "min": -0.12457279860973358,
+        "max": 0.12240028381347656,
+        "has_grad": false
+      },
+      {
+        "name": "output.bias",
+        "shape": [
+          2
+        ],
+        "numel": 2,
+        "dtype": "torch.float32",
+        "device": "cpu",
+        "requires_grad": true,
+        "mean": -0.09163016825914383,
+        "std": 0.031706906855106354,
+        "min": -0.12333707511425018,
+        "max": -0.059923261404037476,
+        "has_grad": false
+      }
+    ],
+    "state_dict_entries": [
+      {
+        "key": "hidden_layers.0.weight",
+        "shape": [
+          128,
+          105
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "hidden_layers.0.bias",
+        "shape": [
+          128
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "hidden_layers.1.weight",
+        "shape": [
+          64,
+          128
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "hidden_layers.1.bias",
+        "shape": [
+          64
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "output.weight",
+        "shape": [
+          2,
+          64
+        ],
+        "dtype": "torch.float32"
+      },
+      {
+        "key": "output.bias",
+        "shape": [
+          2
+        ],
+        "dtype": "torch.float32"
+      }
+    ]
+  }
+}

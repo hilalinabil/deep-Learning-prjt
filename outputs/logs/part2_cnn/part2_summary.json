@@ -1,0 +1,386 @@
+{
+  "smoke": false,
+  "selected_model": "part2_ablation_avgpool",
+  "selection_criterion": "val_acc (maximisation sur validation)",
+  "val_metrics": {
+    "accuracy": 0.9117,
+    "precision": 0.912835424503123,
+    "recall": 0.9117,
+    "f1": 0.9118671239481723,
+    "confusion_matrix": [
+      [
+        840,
+        1,
+        10,
+        24,
+        1,
+        0,
+        119,
+        1,
+        4,
+        0
+      ],
+      [
+        0,
+        983,
+        1,
+        13,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        16,
+        0,
+        873,
+        15,
+        56,
+        1,
+        38,
+        0,
+        1,
+        0
+      ],
+      [
+        10,
+        5,
+        8,
+        926,
+        20,
+        0,
+        28,
+        0,
+        3,
+        0
+      ],
+      [
+        0,
+        2,
+        73,
+        47,
+        806,
+        1,
+        70,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        1,
+        0,
+        978,
+        0,
+        10,
+        1,
+        9
+      ],
+      [
+        65,
+        1,
+        60,
+        27,
+        41,
+        0,
+        804,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        25,
+        0,
+        958,
+        0,
+        17
+      ],
+      [
+        1,
+        1,
+        3,
+        4,
+        2,
+        4,
+        5,
+        0,
+        980,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        7,
+        0,
+        24,
+        0,
+        969
+      ]
+    ]
+  },
+  "test_metrics": {
+    "accuracy": 0.9023,
+    "precision": 0.9036954822499483,
+    "recall": 0.9023,
+    "f1": 0.902473286751922,
+    "confusion_matrix": [
+      [
+        815,
+        0,
+        19,
+        24,
+        3,
+        1,
+        131,
+        0,
+        7,
+        0
+      ],
+      [
+        1,
+        974,
+        1,
+        17,
+        2,
+        0,
+        4,
+        0,
+        1,
+        0
+      ],
+      [
+        15,
+        1,
+        867,
+        12,
+        47,
+        0,
+        56,
+        0,
+        2,
+        0
+      ],
+      [
+        7,
+        1,
+        14,
+        935,
+        14,
+        0,
+        28,
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        1,
+        75,
+        48,
+        801,
+        0,
+        74,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        978,
+        0,
+        17,
+        0,
+        5
+      ],
+      [
+        92,
+        2,
+        73,
+        29,
+        43,
+        0,
+        753,
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        13,
+        0,
+        970,
+        0,
+        17
+      ],
+      [
+        3,
+        0,
+        4,
+        3,
+        1,
+        2,
+        4,
+        5,
+        978,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0,
+        9,
+        0,
+        38,
+        0,
+        952
+      ]
+    ]
+  },
+  "final_test_comparison": [
+    {
+      "experiment": "part2_lenet_baseline",
+      "val_acc": 0.879,
+      "test_acc": 0.8609,
+      "test_precision_macro": 0.863057,
+      "test_recall_macro": 0.8609,
+      "test_f1_macro": 0.861419,
+      "num_parameters": 61706,
+      "training_time_sec": 23.446
+    },
+    {
+      "experiment": "part2_cnn_ref",
+      "val_acc": 0.8999,
+      "test_acc": 0.8898,
+      "test_precision_macro": 0.892044,
+      "test_recall_macro": 0.8898,
+      "test_f1_macro": 0.890512,
+      "num_parameters": 61706,
+      "training_time_sec": 17.2135
+    },
+    {
+      "experiment": "part2_ablation_avgpool",
+      "val_acc": 0.9117,
+      "test_acc": 0.9023,
+      "test_precision_macro": 0.903695,
+      "test_recall_macro": 0.9023,
+      "test_f1_macro": 0.902473,
+      "num_parameters": 61706,
+      "training_time_sec": 22.0451
+    },
+    {
+      "experiment": "part2_mlp_fashion",
+      "val_acc": 0.8978,
+      "test_acc": 0.8851,
+      "test_precision_macro": 0.884983,
+      "test_recall_macro": 0.8851,
+      "test_f1_macro": 0.884788,
+      "num_parameters": 235146,
+      "training_time_sec": 14.7181
+    }
+  ],
+  "ablation_study": [
+    {
+      "experiment": "part2_cnn_ref",
+      "role": "improved_reference",
+      "factor": "Reference (ReLU + MaxPool)",
+      "best_epoch": 7,
+      "epochs_completed": 11,
+      "best_val_loss": 0.284102,
+      "val_acc": 0.8999,
+      "val_f1_macro": 0.900435,
+      "num_parameters": 61706,
+      "training_time_sec": 17.2135
+    },
+    {
+      "experiment": "part2_ablation_no_padding",
+      "role": "ablation",
+      "factor": "Padding (p1=0 vs p1=2)",
+      "best_epoch": 10,
+      "epochs_completed": 14,
+      "best_val_loss": 0.29433,
+      "val_acc": 0.8971,
+      "val_f1_macro": 0.896237,
+      "num_parameters": 44426,
+      "training_time_sec": 25.8959
+    },
+    {
+      "experiment": "part2_ablation_stride2",
+      "role": "ablation",
+      "factor": "Stride (s1=2 vs s1=1)",
+      "best_epoch": 15,
+      "epochs_completed": 15,
+      "best_val_loss": 0.366259,
+      "val_acc": 0.8672,
+      "val_f1_macro": 0.864722,
+      "num_parameters": 15626,
+      "training_time_sec": 16.8023
+    },
+    {
+      "experiment": "part2_ablation_avgpool",
+      "role": "ablation",
+      "factor": "Pooling (avg vs max)",
+      "best_epoch": 10,
+      "epochs_completed": 14,
+      "best_val_loss": 0.254342,
+      "val_acc": 0.9117,
+      "val_f1_macro": 0.911867,
+      "num_parameters": 61706,
+      "training_time_sec": 22.0451
+    },
+    {
+      "experiment": "part2_ablation_more_filters",
+      "role": "ablation",
+      "factor": "Filtres (12/32 vs 6/16)",
+      "best_epoch": 9,
+      "epochs_completed": 13,
+      "best_val_loss": 0.255772,
+      "val_acc": 0.9107,
+      "val_f1_macro": 0.911235,
+      "num_parameters": 117078,
+      "training_time_sec": 24.6118
+    },
+    {
+      "experiment": "part2_ablation_1x1_conv",
+      "role": "ablation",
+      "factor": "Conv 1x1 (avec vs sans)",
+      "best_epoch": 9,
+      "epochs_completed": 13,
+      "best_val_loss": 0.263739,
+      "val_acc": 0.9096,
+      "val_f1_macro": 0.909111,
+      "num_parameters": 61978,
+      "training_time_sec": 27.9891
+    }
+  ],
+  "device_info": {
+    "device": "cuda:0",
+    "cuda_available": true,
+    "gpu_count": 1,
+    "torch_version": "2.6.0+cu124",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "gpu_total_memory_mb": 3897.5
+  },
+  "best_checkpoint_path": "outputs/checkpoints/part2_ablation_avgpool/best_model.pt"
+}

@@ -1,0 +1,27 @@
+experiment_name: part2_mlp_fashion
+role: mlp_comparison
+seed: 42
+device: auto
+data:
+  data_dir: data/fashion_mnist
+  val_size: 10000
+  batch_size: 128
+model:
+  type: mlp
+  num_classes: 10
+  init_strategy: kaiming
+  hidden_dims:
+  - 256
+  - 128
+  dropout: 0.2
+training:
+  epochs: 15
+  learning_rate: 0.001
+  early_stopping_patience: 4
+  monitor: val_loss
+  mode: min
+  max_grad_norm: null
+smoke: false
+resolved_epochs: 15
+train_mean: 0.28627583384513855
+train_std: 0.3531853258609772

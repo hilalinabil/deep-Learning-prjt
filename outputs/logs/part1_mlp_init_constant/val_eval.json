@@ -1,0 +1,32 @@
+{
+  "experiment_name": "part1_mlp_init_constant",
+  "architecture": "custom",
+  "init_strategy": "constant",
+  "val_metrics": {
+    "accuracy": 0.8532623532623532,
+    "precision": 0.71267252195734,
+    "recall": 0.648031945236737,
+    "f1": 0.6788168509112639,
+    "confusion_matrix": [
+      [
+        5115,
+        458
+      ],
+      [
+        617,
+        1136
+      ]
+    ]
+  },
+  "reload_check": {
+    "checkpoint_path": "outputs/checkpoints/part1_mlp_init_constant/best_model.pt",
+    "probe_size": 64,
+    "logits_bitwise_equal": true,
+    "preds_equal": true,
+    "max_abs_logit_diff": 0.0,
+    "model_device": "cuda:0",
+    "input_device": "cuda:0",
+    "output_device": "cuda:0"
+  },
+  "best_val_loss": 0.34596558191429355
+}

@@ -1,0 +1,9 @@
+label,n,k,p,s,formula,pytorch,match
+LeNet Conv1,28,5,2,1,28,28,True
+LeNet AvgPool1,28,2,0,2,14,14,True
+LeNet Conv2,14,5,0,1,10,10,True
+LeNet AvgPool2,10,2,0,2,5,5,True
+Ablation p1=0 Conv1,28,5,0,1,24,24,True
+Ablation s1=2 Conv1,28,5,2,2,14,14,True
+Fiche Ex 8x8 k=3 p=1 s=1,8,3,1,1,8,8,True
+Fiche Ex 8x8 k=3 p=1 s=2,8,3,1,2,4,4,True
