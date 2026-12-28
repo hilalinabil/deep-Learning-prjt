@@ -1,0 +1,643 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.2cm,bottom=2.2cm,left=2.0cm,right=2.0cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tcolorbox}
+\usepackage{hyperref}
+
+% Palette académique sobre (EMSI : vert/bleu nuit)
+\definecolor{Navy}{HTML}{1B365D}
+\definecolor{Slate}{HTML}{4A607A}
+\definecolor{Teal}{HTML}{167A6E}
+\definecolor{SoftBg}{HTML}{F4F6F9}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=Navy,
+  urlcolor=Teal,
+  citecolor=Navy,
+  pdftitle={Rapport Scientifique - Projet de fin de module Deep Learning},
+  pdfauthor={EMSI Casablanca - Filière Informatique},
+}
+
+% Libellés français (sans dépendre de babel-french)
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\figurename}{Figure}
+\renewcommand{\tablename}{Tableau}
+\renewcommand{\refname}{Références}
+
+% Style des titres
+\titleformat{\section}{\Large\bfseries\color{Navy}}{\thesection.}{0.6em}{}[\vspace{2pt}\color{RuleGray}\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{Slate}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{Navy}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{Slate}Projet de fin de module — Deep Learning}
+\fancyhead[R]{\small\color{Slate}EMSI Casablanca · 2026--2027}
+\fancyfoot[C]{\small\color{Slate}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.2pt}
+
+% Boîtes de synthèse et problématique
+\tcbuselibrary{skins,breakable}
+\newtcolorbox{synthbox}[1]{
+  colback=SoftBg,
+  colframe=Navy,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title=#1,
+  arc=2pt,
+  boxrule=0.8pt,
+  left=8pt,right=8pt,top=6pt,bottom=6pt,
+  breakable
+}
+\newtcolorbox{quotebox}{
+  colback=SoftBg,
+  colframe=Teal,
+  leftrule=3pt,rightrule=0pt,toprule=0pt,bottomrule=0pt,
+  arc=0pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,
+  breakable
+}
+
+\captionsetup{font=small,labelfont={bf,color=Navy},skip=5pt}
+\setlist{itemsep=2pt,topsep=3pt}
+
+% Chemin relatif vers les figures générées (compilé depuis report/)
+\graphicspath{{../outputs/figures/}}
+
+\begin{document}
+
+% =====================================================================
+% PAGE DE GARDE
+% =====================================================================
+\begin{titlepage}
+\centering
+\vspace*{0.8cm}
+
+{\large\bfseries\color{Navy} ÉCOLE MAROCAINE DES SCIENCES DE L'INGÉNIEUR (EMSI)}\\[0.3cm]
+{\normalsize\color{Slate} EMSI Casablanca · Filière / Département Informatique}\\[0.2cm]
+{\normalsize\color{Slate} Année universitaire 2026--2027}\\[1.4cm]
+
+{\color{Teal}\rule{\textwidth}{1.5pt}}\\[0.5cm]
+{\LARGE\bfseries\color{Navy} RAPPORT SCIENTIFIQUE\\[0.25cm] Projet de fin de module — Deep Learning}\\[0.4cm]
+{\large\color{Slate} Conception, implémentation, comparaison et analyse critique de modèles\\de deep learning pour données tabulaires, images et séquences}\\[0.4cm]
+{\color{Teal}\rule{\textwidth}{1.5pt}}\\[1.3cm]
+
+\begin{quotebox}
+\textbf{\color{Navy}Problématique centrale.}\\[4pt]
+\emph{Comment le deep learning adapte-t-il ses architectures à la structure des données — tabulaire, image et séquentielle — et pourquoi un même paradigme d'apprentissage supervisé doit-il être décliné différemment selon la géométrie, la dépendance locale, la temporalité et la représentation des données ?}
+\end{quotebox}
+
+\vspace{1.2cm}
+
+\begin{tabular}{ll}
+\toprule
+\textbf{Modalité} & \textbf{Jeu de données \& Modèles} \\
+\midrule
+Partie I — Tabulaire & Adult Income (48\,842 lignes) · MLP (\texttt{nn.Sequential} / classe) \\
+Partie II — Images & Fashion-MNIST (70\,000 images) · LeNet / CNN + ablations / MLP \\
+Partie III — Séquences & Tatoeba \texttt{fra-eng} (25\,000 paires) · Bigramme, RNN, LSTM, GRU \\
+Partie IV — Traduction & Tatoeba \texttt{fra-eng} (fr $\to$ en) · Seq2Seq GRU + glouton / beam search \\
+\bottomrule
+\end{tabular}
+
+\vfill
+
+{\small\color{Slate}
+\textbf{Cadre :} Travail individuel — évaluation finale du module Deep Learning\\
+\textbf{Environnement :} PyTorch \texttt{2.6.0+cu124} · CUDA · NVIDIA GeForce RTX 3050 Laptop GPU · Graine \texttt{42}\\
+\textbf{Vérification :} 35/35 tests automatisés (\texttt{pytest}) · Notebook principal exécuté intégralement
+}
+\vspace*{0.5cm}
+\end{titlepage}
+
+% =====================================================================
+% TABLE DES MATIÈRES
+% =====================================================================
+\tableofcontents
+\clearpage
+
+% =====================================================================
+% 1. INTRODUCTION GÉNÉRALE
+% =====================================================================
+\section{Introduction générale et problématique}
+
+L'apprentissage profond repose sur un paradigme commun : l'optimisation par descente de gradient stochastique d'une fonction de perte différentiable sur une composition paramétrée de transformations non linéaires. Pourtant, une architecture unique ne suffit pas à traiter efficacement toutes les modalités.
+
+\begin{quotebox}
+\emph{Comment le deep learning adapte-t-il ses architectures à la structure des données — tabulaire, image et séquentielle — et pourquoi un même paradigme d'apprentissage supervisé doit-il être décliné différemment selon la géométrie, la dépendance locale, la temporalité et la représentation des données ?}
+\end{quotebox}
+
+Pour y répondre de façon rigoureuse, trois cadres complémentaires sont implémentés sous PyTorch, évalués sur des jeux de données réels et accompagnés d'ablations contrôlées. Le Tableau~\ref{tab:overview} synthétise les meilleurs résultats finaux obtenus sur les ensembles de test réservés.
+
+\begin{table}[H]
+\centering
+\caption{Synthèse globale des meilleurs résultats obtenus sur les jeux de test.}
+\label{tab:overview}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllr}
+\toprule
+\textbf{Partie} & \textbf{Modalité} & \textbf{Jeu de données} & \textbf{Meilleur modèle} & \textbf{Métrique principale} & \textbf{Valeur (test)} \\
+\midrule
+I & Tabulaire & Adult Income (48\,842) & \texttt{part1\_mlp\_init\_xavier} & F1-score binaire & \textbf{0,6776} (Acc. 0,8574) \\
+II & Images & Fashion-MNIST (70\,000) & \texttt{part2\_ablation\_avgpool} & Accuracy multi-classe & \textbf{0,9023} (F1 0,9025) \\
+III (LM) & Séquences & Tatoeba \texttt{fra} (25\,000) & \texttt{part3\_lm\_lstm} & Perplexité (PPL) & \textbf{22,26} (vs 180,70) \\
+III (Trad.) & Séquences & Tatoeba \texttt{fra-eng} (fr$\to$en) & \texttt{part4\_seq2seq\_gru} (beam $k{=}5, \alpha{=}0{,}6$) & BLEU-4 corpus & \textbf{0,2556} (vs 0,2380) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% =====================================================================
+% 2. MÉTHODOLOGIE
+% =====================================================================
+\section{Méthodologie expérimentale et reproductibilité}
+
+L'architecture logicielle du dépôt impose une séparation unidirectionnelle stricte :
+{\small\[\text{configuration (YAML)} \;\to\; \text{données} \;\to\; \text{modèles (\texttt{nn.Module})} \;\to\; \text{entraînement (\texttt{Trainer})} \;\to\; \text{évaluation}\]}
+
+Cinq principes méthodologiques assurent la fiabilité scientifique des résultats :
+\begin{enumerate}
+  \item \textbf{Reproductibilité déterministe} : graine fixée à \texttt{42} pour \texttt{random}, \texttt{PYTHONHASHSEED}, NumPy et PyTorch (options cuDNN déterministes activées).
+  \item \textbf{Environnement matériel vérifié} : PyTorch \texttt{2.6.0+cu124} sur GPU \texttt{NVIDIA GeForce RTX 3050 Laptop GPU} (3\,897,5~Mio de VRAM), avec contrôle explicite de cohérence de périphérique entre modèle et tenseurs (\texttt{assert\_same\_device}).
+  \item \textbf{Absence de fuite de données (\emph{data leakage})} :
+    \begin{itemize}
+      \item Partie I : imputation, standardisation (\texttt{StandardScaler}) et encodage (\texttt{OneHotEncoder}) ajustés sur \texttt{train}.
+      \item Partie II : moyenne et écart-type calculés uniquement sur \texttt{train}.
+      \item Partie III : déduplication stricte sur la phrase source française avant découpage et vocabulaires ajustés sur \texttt{train}.
+    \end{itemize}
+  \item \textbf{Protocole de sélection} : tous les choix de modèles, d'initialisations, d'ablations et d'hyperparamètres de décodage sont faits sur la \textbf{validation} ; l'ensemble de \textbf{test} est réservé à l'évaluation finale.
+  \item \textbf{Traçabilité complète} : chaque expérience sauvegarde \texttt{config.yaml}, \texttt{metrics.csv}, \texttt{best\_model.pt}, \texttt{summary.json}, son temps d'entraînement et son nombre de paramètres dans \texttt{outputs/}.
+\end{enumerate}
+
+% =====================================================================
+% 3. PARTIE I — MLP
+% =====================================================================
+\section{Partie I — MLP et ingénierie PyTorch (Adult Income)}
+
+\subsection{Fondements théoriques}
+Un perceptron multi-couche (MLP) compose des transformations affines et des activations non linéaires~:\vspace{-4pt}
+\[\mathbf{h}^{(\ell)} = \phi\!\left(\mathbf{W}^{(\ell)}\mathbf{h}^{(\ell-1)} + \mathbf{b}^{(\ell)}\right), \qquad \hat{\mathbf{y}} = \mathbf{W}^{(L)}\mathbf{h}^{(L-1)} + \mathbf{b}^{(L)}.\]
+
+Sous PyTorch, toute architecture hérite de \texttt{nn.Module}, qui recense automatiquement les tenseurs \texttt{nn.Parameter} suivis par l'\emph{autograd}. La rétropropagation calcule $\nabla_\theta \mathcal{L}$ par règle de chaîne de la sortie vers l'entrée. L'état sérialisable \texttt{state\_dict()} découple les poids du code Python, permettant une sauvegarde et un rechargement portables entre CPU et GPU. L'initialisation des poids conditionne la brisure de symétrie et le maintien de la variance des signaux : une initialisation constante laisse tous les neurones d'une couche identiques, tandis que \textbf{Xavier/Glorot} ajuste la variance proportionnellement à $2/(n_{\text{in}} + n_{\text{out}})$.
+
+\subsection{Préparation des données}
+Le jeu \textbf{Adult Income} regroupe \textbf{48\,842} individus et \textbf{14} attributs bruts (\textbf{6} numériques : \texttt{age}, \texttt{fnlwgt}, \texttt{education-num}, \texttt{capital-gain}, \texttt{capital-loss}, \texttt{hours-per-week} ; \textbf{8} catégoriels : \texttt{workclass}, \texttt{education}, \texttt{marital-status}, \texttt{occupation}, \texttt{relationship}, \texttt{race}, \texttt{sex}, \texttt{native-country}). Avant imputation, trois colonnes comportent des valeurs manquantes : \texttt{workclass} (2\,799), \texttt{occupation} (2\,809) et \texttt{native-country} (857). Après imputation (0 valeur manquante), standardisation et encodage one-hot, l'entrée compte \textbf{105} caractéristiques.
+
+\begin{table}[H]
+\centering
+\caption{Découpage stratifié 70\,\% / 15\,\% / 15\,\% du jeu Adult Income.}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Split} & \textbf{Classe 0 ($\le$50K)} & \textbf{Classe 1 ($>$50K)} & \textbf{Total} & \textbf{Taux positif} \\
+\midrule
+Train & 26\,008 & 8\,181 & 34\,189 & 23,93\,\% \\
+Validation & 5\,573 & 1\,753 & 7\,326 & 23,93\,\% \\
+Test & 5\,574 & 1\,753 & 7\,327 & 23,93\,\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Implémentation, inspection des paramètres et sauvegarde}
+Deux versions strictement équivalentes d'architecture $105 \to 128 \to 64 \to 2$ (\textbf{21\,954} paramètres entraînables) ont été implémentées : une version \texttt{nn.Sequential} et une classe personnalisée \texttt{nn.Module}. À poids identiques, l'écart absolu maximal sur les logits est de \textbf{0,0}. Le Tableau~\ref{tab:p1_params} détaille \texttt{named\_parameters()}.
+
+\begin{table}[H]
+\centering
+\caption{Inspection des paramètres du MLP personnalisé (\texttt{named\_parameters()}).}
+\label{tab:p1_params}
+\begin{tabular}{llrrl}
+\toprule
+\textbf{Paramètre} & \textbf{Forme} & \textbf{Scalaires} & \textbf{Dtype} & \textbf{\texttt{requires\_grad}} \\
+\midrule
+\texttt{hidden\_layers.0.weight} & $[128, 105]$ & 13\,440 & \texttt{float32} & \texttt{True} \\
+\texttt{hidden\_layers.0.bias} & $[128]$ & 128 & \texttt{float32} & \texttt{True} \\
+\texttt{hidden\_layers.1.weight} & $[64, 128]$ & 8\,192 & \texttt{float32} & \texttt{True} \\
+\texttt{hidden\_layers.1.bias} & $[64]$ & 64 & \texttt{float32} & \texttt{True} \\
+\texttt{output.weight} & $[2, 64]$ & 128 & \texttt{float32} & \texttt{True} \\
+\texttt{output.bias} & $[2]$ & 2 & \texttt{float32} & \texttt{True} \\
+\midrule
+\textbf{Total} & — & \textbf{21\,954} & — & — \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Le rechargement du meilleur \texttt{state\_dict} (\path{outputs/checkpoints/part1_mlp_init_xavier/best_model.pt}) sur \texttt{cuda:0} reproduit des logits \textbf{strictement identiques bit à bit} (\texttt{max\_abs\_logit\_diff = 0.0} sur un lot sonde de 64 exemples).
+
+\subsection{Résultats expérimentaux}
+
+\begin{table}[H]
+\centering
+\caption{Diagnostic de symétrie à l'étape 0 selon la stratégie d'initialisation.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Stratégie} & \textbf{Perte étape 0} & \textbf{Écart max lignes poids} & \textbf{Écart max lignes grad.} & \textbf{Norme grad. \texttt{fc1}} \\
+\midrule
+\texttt{normal} & 0,6931 & 0,0516 & 0,00025 & 0,00228 \\
+\texttt{constant} & 0,6931 & \textbf{0,0000} & \textbf{0,00000} & \textbf{0,00000} \\
+\texttt{xavier} & 0,7272 & 0,3166 & 0,06310 & 0,54590 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+L'initialisation constante annule tout gradient et toute différentiation entre les neurones de \texttt{fc1}, démontrant empiriquement le blocage par symétrie.
+
+\begin{table}[H]
+\centering
+\caption{Comparaison des initialisations et architectures sur validation (Adult Income).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllrrrrrr}
+\toprule
+\textbf{Expérience} & \textbf{Arch.} & \textbf{Init.} & \textbf{Époque} & \textbf{Val loss} & \textbf{Val acc.} & \textbf{Val préc.} & \textbf{Val rappel} & \textbf{Val F1} \\
+\midrule
+\texttt{part1\_mlp\_init\_normal} & custom & \texttt{normal} & 15 / 21 & 0,3000 & 0,8639 & 0,7554 & 0,6378 & 0,6916 \\
+\texttt{part1\_mlp\_init\_constant} & custom & \texttt{constant} & 30 / 30 & 0,3460 & 0,8533 & 0,7127 & 0,6480 & 0,6788 \\
+\textbf{\texttt{part1\_mlp\_init\_xavier}} & custom & \textbf{\texttt{xavier}} & \textbf{13 / 19} & 0,2996 & \textbf{0,8658} & \textbf{0,7584} & 0,6446 & \textbf{0,6969} \\
+\texttt{part1\_mlp\_sequential} & sequential & \texttt{xavier} & 9 / 15 & \textbf{0,2993} & 0,8640 & 0,7502 & 0,6475 & 0,6950 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{part1_mlp/init_comparison_curves.png}
+\caption{Courbes de perte et de validation selon la stratégie d'initialisation (\texttt{normal}, \texttt{constant}, \texttt{xavier}).}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Comparaison finale face aux références sur validation et test.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Modèle} & \textbf{Params} & \textbf{Val acc.} & \textbf{Val F1} & \textbf{Test acc.} & \textbf{Test préc.} & \textbf{Test rappel} & \textbf{Test F1} \\
+\midrule
+Classe majoritaire & 0 & 0,7607 & 0,0000 & 0,7607 & 0,0000 & 0,0000 & 0,0000 \\
+Régression logistique & 106 & 0,8560 & 0,6671 & 0,8515 & \textbf{0,7411} & 0,5830 & 0,6526 \\
+\textbf{Meilleur MLP (\texttt{xavier})} & 21\,954 & \textbf{0,8658} & \textbf{0,6969} & \textbf{0,8574} & 0,7379 & \textbf{0,6264} & \textbf{0,6776} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{part1_mlp/best_mlp_learning_curves.png}
+  \caption{Courbes du meilleur MLP (\texttt{xavier}).}
+\end{minipage}\hfill
+\begin{minipage}{0.45\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{part1_mlp/best_mlp_confusion_matrix_test.png}
+  \caption{Matrice de confusion test ($TN{=}5\,184, FP{=}390, FN{=}655, TP{=}1\,098$).}
+\end{minipage}
+\end{figure}
+
+\subsection{Analyse critique et question de synthèse}
+\begin{synthbox}{Question de synthèse — Partie I}
+\emph{Dans quelle mesure un MLP bien paramétré constitue-t-il une solution pertinente pour la classification tabulaire sur un dataset réel, et quelles sont ses principales limites au regard de la structure statistique des données étudiées ?}
+
+\vspace{4pt}
+Sur \textbf{Adult Income}, un MLP bien initialisé (\texttt{xavier}) dépasse la référence majoritaire et améliore la régression logistique de \textbf{+0,59 point d'accuracy} ($0{,}8515 \to 0{,}8574$) et \textbf{+2,50 points de F1} ($0{,}6526 \to 0{,}6776$), principalement grâce à un gain de \textbf{+4,34 points de rappel} ($0{,}5830 \to 0{,}6264$). Les interactions non linéaires entre attributs apportent donc un signal réel.
+
+Cependant, cette pertinence reste nuancée : (1) passer de \textbf{106} à \textbf{21\,954} paramètres ($\times 207$) n'offre qu'un gain modeste ; (2) le déséquilibre laisse \textbf{655 faux négatifs} sur le test, ce qui montre les limites de l'accuracy brute ; (3) l'encodage one-hot rend l'entrée creuse et sensible à la standardisation et à l'initialisation (\texttt{constant} stagne à $0{,}3460$ de perte contre $0{,}2996$ avec \texttt{xavier}) ; (4) sur petits/moyens tableaux hétérogènes, les arbres boostés (XGBoost, LightGBM, CatBoost) restent souvent supérieurs grâce à des coupures orthogonales aux axes.
+\end{synthbox}
+
+% =====================================================================
+% 4. PARTIE II — CNN
+% =====================================================================
+\section{Partie II — CNN et vision par ordinateur (Fashion-MNIST)}
+
+\subsection{Fondements théoriques et calculs dimensionnels}
+Aplatir une image pour la fournir à un MLP détruit la structure spatiale 2D et impose une explosion paramétrique sans équivariance par translation. Les CNN exploitent trois biais inductifs : la \textbf{localité}, le \textbf{partage des poids} et la \textbf{hiérarchie des représentations}. Pour une entrée $(H,W)$, un noyau $(k_h,k_w)$, un padding $(p_h,p_w)$ et un stride $(s_h,s_w)$, la sortie mesure :
+\[H_{\text{out}} = \left\lfloor \frac{H - k_h + 2p_h}{s_h} \right\rfloor + 1, \qquad W_{\text{out}} = \left\lfloor \frac{W - k_w + 2p_w}{s_w} \right\rfloor + 1.\]
+Une convolution $1\times 1$ réalise un mélange linéaire inter-canaux en chaque pixel sans modifier la résolution spatiale.
+
+\subsection{Implémentations manuelles vs PyTorch}
+Les opérateurs manuels de \texttt{src/part2\_cnn/ops.py} concordent avec PyTorch à la précision flottante \texttt{float32} (Tableau~\ref{tab:p2_ops}).
+
+\begin{table}[H]
+\centering
+\caption{Vérification des implémentations manuelles face aux couches PyTorch.}
+\label{tab:p2_ops}
+\begin{tabular}{llrl}
+\toprule
+\textbf{Opération} & \textbf{Forme de sortie} & \textbf{Écart absolu max} & \textbf{Concordance} \\
+\midrule
+\texttt{corr2d (p=1, s=2)} & $[5, 6]$ & $4{,}77 \times 10^{-7}$ & \texttt{True} \\
+\texttt{corr2d\_multi\_in\_out (3->4, 3x3)} & $[4, 9, 9]$ & $2{,}38 \times 10^{-6}$ & \texttt{True} \\
+\texttt{corr2d\_multi\_in\_out\_1x1 (3->5)} & $[5, 9, 9]$ & $0{,}0$ & \texttt{True} \\
+\texttt{max\_pool2d (2x2, s=2)} & $[4, 4]$ & $0{,}0$ & \texttt{True} \\
+\texttt{avg\_pool2d (2x2, s=2)} & $[4, 4]$ & $2{,}98 \times 10^{-8}$ & \texttt{True} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Données Fashion-MNIST et trace dimensionnelle de LeNet}
+\textbf{Fashion-MNIST} comprend \textbf{70\,000} images ($1\times 28\times 28$) parfaitement équilibrées sur 10 classes : \textbf{50\,000} train, \textbf{10\,000} validation et \textbf{10\,000} test. La normalisation repose sur le seul \texttt{train} ($\mu = 0{,}2863$, $\sigma = 0{,}3532$). La trace de LeNet est : \texttt{Conv1(1$\to$6, k=5, p=2)} $[1,6,28,28]$ $\to$ \texttt{Pool1} $[1,6,14,14]$ $\to$ \texttt{Conv2(6$\to$16, k=5, p=0)} $[1,16,10,10]$ $\to$ \texttt{Pool2} $[1,16,5,5]$ $\to$ \texttt{Flatten} $[1,400]$ $\to$ \texttt{Linear(400$\to$120$\to$84$\to$10)}.
+
+\subsection{Résultats expérimentaux et étude d'ablation}
+
+\begin{table}[H]
+\centering
+\caption{Étude d'ablation facteur par facteur sur validation (Fashion-MNIST).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+\textbf{Expérience} & \textbf{Facteur étudié} & \textbf{Époque} & \textbf{Val loss} & \textbf{Val acc.} & \textbf{Val F1 macro} & \textbf{Paramètres} \\
+\midrule
+\texttt{part2\_cnn\_ref} & Référence (ReLU + MaxPool) & 7 / 11 & 0,2841 & 0,8999 & 0,9004 & 61\,706 \\
+\texttt{part2\_ablation\_no\_padding} & Padding ($p_1{=}0$ vs $p_1{=}2$) & 10 / 14 & 0,2943 & 0,8971 & 0,8962 & 44\,426 \\
+\texttt{part2\_ablation\_stride2} & Stride ($s_1{=}2$ vs $s_1{=}1$) & 15 / 15 & 0,3663 & 0,8672 & 0,8647 & 15\,626 \\
+\textbf{\texttt{part2\_ablation\_avgpool}} & \textbf{Pooling (Avg vs Max)} & \textbf{10 / 14} & \textbf{0,2543} & \textbf{0,9117} & \textbf{0,9119} & \textbf{61\,706} \\
+\texttt{part2\_ablation\_more\_filters} & Filtres (12/32 vs 6/16) & 9 / 13 & 0,2558 & 0,9107 & 0,9112 & 117\,078 \\
+\texttt{part2\_ablation\_1x1\_conv} & Conv $1\times 1$ (avec vs sans) & 9 / 13 & 0,2637 & 0,9096 & 0,9091 & 61\,978 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Comparaison finale sur le jeu de test Fashion-MNIST (10\,000 images).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+\textbf{Modèle} & \textbf{Val acc.} & \textbf{Test acc.} & \textbf{Préc. macro} & \textbf{Rappel macro} & \textbf{F1 macro} & \textbf{Params} & \textbf{Temps (s)} \\
+\midrule
+\texttt{part2\_lenet\_baseline} (Sigmoid+Avg) & 0,8790 & 0,8609 & 0,8631 & 0,8609 & 0,8614 & 61\,706 & 23,45 \\
+\texttt{part2\_cnn\_ref} (ReLU+Max) & 0,8999 & 0,8898 & 0,8920 & 0,8898 & 0,8905 & 61\,706 & 17,21 \\
+\textbf{\texttt{part2\_ablation\_avgpool} (ReLU+Avg)} & \textbf{0,9117} & \textbf{0,9023} & \textbf{0,9037} & \textbf{0,9023} & \textbf{0,9025} & \textbf{61\,706} & 22,05 \\
+\texttt{part2\_mlp\_fashion} (MLP aplati) & 0,8978 & 0,8851 & 0,8850 & 0,8851 & 0,8848 & 235\,146 & 14,72 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{part2_cnn/ablation_comparison.png}
+\caption{Impact individuel de chaque choix architectural sur la précision de validation et le nombre de paramètres.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{part2_cnn/feature_maps_conv1_conv2.png}
+\caption{Cartes de caractéristiques (\texttt{conv1} et \texttt{conv2}) : contours puis motifs abstraits.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.52\textwidth]{part2_cnn/best_cnn_confusion_matrix_test.png}
+\caption{Matrice de confusion test du meilleur CNN (\texttt{part2\_ablation\_avgpool}).}
+\end{figure}
+
+\subsection{Analyse critique et question de synthèse}
+\begin{synthbox}{Question de synthèse — Partie II}
+\emph{Pourquoi un CNN est-il plus pertinent qu'un MLP pour une tâche de classification d'images sur un dataset réel, et comment les choix de padding, stride, pooling et profondeur influencent-ils réellement les performances du modèle ?}
+
+\vspace{4pt}
+Le meilleur CNN (\texttt{part2\_ablation\_avgpool}) surpasse le MLP de \textbf{+1,72 point d'accuracy test} ($0{,}9023$ contre $0{,}8851$) tout en utilisant \textbf{3,81 fois moins de paramètres} ($61\,706$ contre $235\,146$). Les cartes de caractéristiques confirment la hiérarchie apprise : \texttt{conv1} isole les bordures et orientations locales, tandis que \texttt{conv2} recombine ces traits en silhouettes discriminantes.
+
+Chaque ablation montre un effet clair : passer de \texttt{Sigmoid} à \texttt{ReLU} procure \textbf{+2,89 points} sur test ($0{,}8609 \to 0{,}8898$) ; supprimer le padding $p_1{=}2$ réduit légèrement la précision ($0{,}8999 \to 0{,}8971$) ; un stride initial $s_1{=}2$ détruit la résolution prématurément (\textbf{-3,27 points}, $0{,}8672$) ; \textbf{\texttt{AvgPool} dépasse \texttt{MaxPool} de +1,18 point} ($0{,}9117$ contre $0{,}8999$) en préservant la densité globale des textures centrées ; enfin, la convolution $1\times 1$ apporte \textbf{+0,97 point} ($0{,}9096$) pour seulement \textbf{+272 paramètres} ($+0{,}44\,\%$).
+\end{synthbox}
+
+% =====================================================================
+% 5. PARTIE III & IV — SÉQUENCES ET SEQ2SEQ
+% =====================================================================
+\section{Partie III — Modèles séquentiels : RNN, LSTM, GRU et Seq2Seq}
+
+\subsection{Fondements théoriques}
+Un modèle de langage factorise la probabilité d'une séquence via la règle de chaîne :
+\[P(x_1,\dots,x_T) = \prod_{t=1}^{T} P(x_t \mid x_1,\dots,x_{t-1}), \qquad \text{PPL} = \exp\!\left(-\frac{1}{T}\sum_{t=1}^{T}\log P(x_t \mid x_{<t})\right).\]
+Un RNN simple met à jour $\mathbf{h}_t = \phi(\mathbf{W}_{xh}\mathbf{x}_t + \mathbf{W}_{hh}\mathbf{h}_{t-1} + \mathbf{b}_h)$. En BPTT, les produits jacobiens $\prod \partial\mathbf{h}_i/\partial\mathbf{h}_{i-1}$ induisent des gradients évanescents ou explosifs ; le \textbf{gradient clipping} borne la norme L2 : $\mathbf{g} \leftarrow \min(1, \theta/\|\mathbf{g}\|_2)\mathbf{g}$. Les \textbf{LSTM} ajoutent un état de cellule $\mathbf{c}_t = \mathbf{f}_t\odot\mathbf{c}_{t-1} + \mathbf{i}_t\odot\tilde{\mathbf{c}}_t$ offrant un chemin additif stable au gradient, tandis que les \textbf{GRU} regroupent cette logique en deux portes ($\mathbf{z}_t$, $\mathbf{r}_t$).
+
+En traduction automatique \textbf{Seq2Seq}, l'encodeur résume la source en un contexte $\mathbf{c}$ conditionnant un décodeur entraîné par \emph{teacher forcing} sous entropie croisée masquée $\mathcal{L} = \sum_t m_t \ell_t / \sum_t m_t$. À l'inférence, le \textbf{beam search} conserve les $k$ meilleures hypothèses selon un score normalisé en longueur :
+\[\text{score}(\mathbf{y}) = \frac{1}{T^\alpha}\sum_{t=1}^T \log P(y_t \mid y_{<t}, \mathbf{x}),\]
+et la qualité est évaluée par le score \textbf{BLEU} de corpus : $\text{BLEU} = \text{BP}\cdot\exp\!\left(\frac{1}{4}\sum_{n=1}^4 \log p_n\right)$ avec $\text{BP}=\exp(1-r/c)$ si $c<r$ sinon $1$.
+
+\subsection{Préparation du corpus parallèle Tatoeba (\texorpdfstring{\texttt{fra-eng}}{fra-eng})}
+Sur \textbf{167\,130} lignes brutes, le pipeline (\texttt{src/part3\_seq/data.py}) normalise les espaces insécables et apostrophes, sépare la ponctuation, découpe les élisions françaises (\texttt{j'}, \texttt{l'}, \texttt{d'}, \texttt{c'}, \texttt{qu'}, \dots), filtre les phrases de 2 à 12 tokens et \textbf{déduplique strictement sur la phrase source française} (\textbf{143\,540} paires uniques). Un échantillon reproductible (\texttt{seed=42}) de \textbf{25\,000} paires est découpé en \textbf{20\,000} train / \textbf{2\,500} validation / \textbf{2\,500} test (longueur moyenne : 7,47 tokens FR, 6,77 tokens EN, \texttt{num\_steps=13}). Les vocabulaires (\texttt{min\_freq=2}) construits sur \texttt{train} seul comptent \textbf{4\,880} tokens FR (taux \texttt{<unk>} test : 5,13\,\%) et \textbf{3\,584} tokens EN (3,12\,\%).
+
+\subsection{Modèles de langage français (RNN, LSTM, GRU)}
+
+\begin{table}[H]
+\centering
+\caption{Comparaison des modèles de langage français sur Tatoeba (val et test).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccrrrrrr}
+\toprule
+\textbf{Modèle} & \textbf{Cellule} & \textbf{Couches} & \textbf{Clip $\theta$} & \textbf{Val PPL} & \textbf{Test PPL} & \textbf{Test acc.} & \textbf{Grad moy./pic} & \textbf{Params} & \textbf{Temps (s)} \\
+\midrule
+Bigramme (Laplace) & n-gram & 0 & n/a & 180,80 & 180,70 & — & — & 0 & 0,00 \\
+\texttt{part3\_lm\_rnn\_noclip} & RNN & 1 & \texttt{None} & 27,10 & 26,14 & 0,3722 & 0,561 / 1,710 & 1\,977\,616 & 14,20 \\
+\texttt{part3\_lm\_rnn\_clip} & RNN & 1 & \texttt{1.0} & 27,04 & 26,33 & 0,3754 & 0,564 / 1,708 & 1\,977\,616 & 17,91 \\
+\textbf{\texttt{part3\_lm\_lstm}} & \textbf{LSTM} & \textbf{1} & \textbf{\texttt{1.0}} & \textbf{23,13} & \textbf{22,26} & 0,3882 & \textbf{0,309} / 1,792 & 2\,274\,064 & 18,82 \\
+\texttt{part3\_lm\_gru} & GRU & 1 & \texttt{1.0} & 23,95 & 23,12 & 0,3869 & 0,403 / 1,518 & 2\,175\,248 & 15,41 \\
+\texttt{part3\_lm\_gru\_2layer} & GRU & 2 & \texttt{1.0} & 23,77 & 22,95 & \textbf{0,3893} & 0,420 / 1,621 & 2\,570\,000 & 21,49 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{part3_lm/lm_learning_curves.png}
+\caption{Perte d'entraînement et perplexité de validation pour les architectures RNN, LSTM et GRU.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{part3_lm/gradient_clipping_effect.png}
+\caption{Évolution de la norme L2 du gradient par pas d'optimisation (RNN sans et avec clipping à $\theta=1{,}0$).}
+\end{figure}
+
+Le passage du bigramme aux RNN divise la perplexité par \textbf{8,1} ($180{,}70 \to 22{,}26$). Sur ces séquences courtes ($T \le 13$), le RNN simple présente un pic de gradient modéré ($1{,}71$), de sorte que le clipping à $\theta{=}1{,}0$ n'apporte qu'un léger gain en validation ($27{,}10 \to 27{,}04$). En revanche, les portes du \textbf{LSTM} réduisent la perplexité validation de \textbf{14,5\,\%} ($27{,}04 \to 23{,}13$) avec une norme moyenne de gradient près de deux fois plus faible ($0{,}309$ vs $0{,}564$). Le \textbf{GRU} offre le meilleur compromis vitesse/qualité (15,41~s).
+
+\begin{table}[H]
+\centering
+\caption{Exemples de génération française du meilleur modèle (\texttt{part3\_lm\_lstm}).}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+\textbf{Amorce} & \textbf{Décodage glouton} & \textbf{Échantillonnage ($T=0{,}8$)} \\
+\midrule
+\texttt{je suis} & je suis désolé, je ne vous ai pas vue. & je suis désolé de ne pas avoir répondu à tom d'être en train \\
+\texttt{il fait} & il fait sombre. & il fait de la réaction de la vie. \\
+\texttt{nous avons} & nous avons tous besoin de l'aide. & nous avons une expérience de fois. \\
+\texttt{c'est} & c'est un bon endroit. & c'est un peu plus fort. \\
+\texttt{j'ai} & j'ai été blessé par un essaim de café. & j'ai rendu visite dans une heure. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Traduction automatique Seq2Seq GRU (\texorpdfstring{français $\to$ anglais}{français -> anglais})}
+
+\begin{table}[H]
+\centering
+\caption{Effet du \emph{teacher forcing} sur la convergence du Seq2Seq GRU.}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+\textbf{Expérience} & \textbf{TF ratio} & \textbf{Époque} & \textbf{Val loss} & \textbf{Val PPL} & \textbf{Val BLEU (1k)} & \textbf{Temps (s)} \\
+\midrule
+\textbf{\texttt{part4\_seq2seq\_gru}} & \textbf{1,0} & \textbf{17 / 22} & \textbf{1,9369} & \textbf{6,94} & \textbf{0,2391} & \textbf{51,11} \\
+\texttt{part4\_seq2seq\_gru\_tf05} & 0,5 & 20 / 25 & 2,0486 & 7,76 & 0,2363 & 83,56 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Comparaison des stratégies de décodage sur validation (1\,000 phrases) et test complet (2\,500 phrases).}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccrrrrrrr}
+\toprule
+\textbf{Split} & \textbf{Stratégie} & \textbf{$k$} & \textbf{$\alpha$} & \textbf{BLEU-4} & \textbf{$p_1$} & \textbf{$p_2$} & \textbf{$p_3$} & \textbf{$p_4$} & \textbf{BP} & \textbf{Latence (ms/ph.)} \\
+\midrule
+Val (1k) & Glouton & 1 & 0,0 & 0,2391 & 0,6107 & 0,3014 & 0,1902 & 0,1233 & 0,9329 & \textbf{2,94} \\
+Val (1k) & Beam & 3 & 0,0 & 0,2475 & \textbf{0,6384} & \textbf{0,3242} & \textbf{0,2088} & \textbf{0,1416} & 0,8849 & 6,55 \\
+Val (1k) & Beam & 3 & 0,6 & 0,2486 & 0,6251 & 0,3174 & 0,2037 & 0,1360 & 0,9132 & 6,33 \\
+Val (1k) & Beam & 3 & 1,0 & 0,2480 & 0,6128 & 0,3097 & 0,1963 & 0,1287 & \textbf{0,9423} & 6,27 \\
+Val (1k) & \textbf{Beam (retenu)} & \textbf{5} & \textbf{0,6} & \textbf{0,2503} & 0,6242 & 0,3196 & 0,2062 & 0,1373 & 0,9129 & 10,76 \\
+\midrule
+Test (2,5k) & Glouton & 1 & 0,0 & 0,2380 & 0,6178 & 0,3022 & 0,1897 & 0,1238 & \textbf{0,9251} & \textbf{2,96} \\
+Test (2,5k) & \textbf{Beam} & \textbf{5} & \textbf{0,6} & \textbf{0,2556} & \textbf{0,6389} & \textbf{0,3276} & \textbf{0,2112} & \textbf{0,1452} & 0,9032 & 10,50 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.53\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{part4_seq2seq/decoding_comparison.png}
+  \caption{BLEU-4 et latence selon la stratégie de décodage (validation).}
+\end{minipage}\hfill
+\begin{minipage}{0.44\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{part4_seq2seq/bleu_by_source_length.png}
+  \caption{BLEU-4 selon la longueur source (test) : goulot du contexte fixe.}
+\end{minipage}
+\end{figure}
+
+Sur le jeu de test complet (2\,500 phrases), le \textbf{beam search ($k{=}5, \alpha{=}0{,}6$)} améliore le BLEU-4 de \textbf{+0,0176 (+7,4\,\% relatif)} pour un coût de décodage multiplié par \textbf{3,5$\times$}. L'analyse par tranche de longueur confirme le goulot d'étranglement du vecteur contexte fixe : le BLEU chute de \textbf{0,2832} (5--7 tokens, $n{=}1\,076$) à \textbf{0,2494} (8--9 tokens, $n{=}709$) puis \textbf{0,2279} (10--12 tokens, $n{=}523$), soit \textbf{-5,53 points BLEU}.
+
+\begin{table}[H]
+\centering
+\caption{Exemples qualitatifs de traduction (jeu de test, \texttt{part4\_seq2seq\_gru}).}
+\scriptsize
+\begin{tabularx}{\textwidth}{lXXXX}
+\toprule
+\textbf{Catégorie} & \textbf{Source (FR)} & \textbf{Référence (EN)} & \textbf{Glouton} & \textbf{Beam ($k{=}5, \alpha{=}0{,}6$)} \\
+\midrule
+Réussite & je ne sais pas où est tom. & i don't know where tom is. & i don't know where tom is. & i don't know where tom is. \\
+Réussite & je veux m'entretenir avec vous au sujet de ce rapport. & i want to talk to you about this report. & i want to talk to you about this report. & i want to talk to you about this report. \\
+Gain beam & la prochaine fois, vous ne serez pas aussi chanceuse. & next time, you won't be so lucky. & the bus will be determined on you, so not. & next time, you won't be so lucky. \\
+Gain beam & est-ce que ça veut dire quelque chose pour toi? & does that mean something to you? & is that that something that you want to try? & does that mean something to you? \\
+Gain beam & tom avait un couteau. & tom had a knife. & tom was a national father. & tom had a knife. \\
+Erreur & n'interrompez pas! & don't interrupt. & don't. & don't. \\
+Erreur & il pèse soixante-dix kilos. & he weighs 70 kilos. & he. & he. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Analyse critique et question de synthèse}
+\begin{synthbox}{Question de synthèse — Partie III}
+\emph{Dans quelle mesure les architectures récurrentes permettent-elles de modéliser efficacement une séquence réelle, et comment justifier le passage d'un RNN simple vers un LSTM/GRU puis vers un schéma encodeur–décodeur pour une tâche de génération ou de traduction ?}
+
+\vspace{4pt}
+Les RNN traitent naturellement des séquences de longueur variable grâce au partage temporel des poids : le passage du bigramme ($180{,}70$ PPL) au RNN simple ($26{,}14$ PPL) prouve l'intérêt décisif d'une mémoire continue. Toutefois, le BPTT expose le RNN simple à une instabilité accrue des gradients (\texttt{grad\_mean} $= 0{,}564$ vs $0{,}309$ pour le LSTM). Les portes des \textbf{LSTM/GRU} réduisent la perplexité test de \textbf{12\,\% à 15\,\%} ($22{,}26$ pour le LSTM, $23{,}12$ pour le GRU).
+
+En traduction, le schéma \textbf{encodeur–décodeur (Seq2Seq)} dissocie la compréhension de la source (avec \texttt{pack\_padded\_sequence}) de la génération auto-régressive cible, atteignant \textbf{0,2556 BLEU-4} avec beam search. Deux limites structurelles apparaissent nettement : les mots rares (\texttt{<unk>}) déclenchent parfois un arrêt prématuré (\emph{« don't. »}, \emph{« he. »}), et le vecteur contexte fixe dégrade fortement les phrases longues ($-5{,}53$ points BLEU entre 5--7 et 10--12 tokens), justifiant directement l'introduction des mécanismes d'\textbf{attention} et des \textbf{Transformers}.
+\end{synthbox}
+
+% =====================================================================
+% 6. QUESTION TRANSVERSALE FINALE
+% =====================================================================
+\section{Question transversale finale}
+
+\begin{quotebox}
+\emph{Comment le deep learning adapte-t-il ses architectures à la structure des données — tabulaire, image et séquentielle — et pourquoi un même paradigme d'apprentissage supervisé doit-il être décliné différemment selon la géométrie, la dépendance locale, la temporalité et la représentation des données ?}
+\end{quotebox}
+
+Un réseau performant encode les symétries, invariances et dépendances de sa modalité (Tableau~\ref{tab:transversal}). Un même entraîneur générique (\texttt{src/common/trainer.py}) exécute pourtant les trois parties : ce sont la \textbf{topologie du modèle}, la \textbf{fonction de perte} (standard ou masquée) et l'\textbf{inférence} (seuil, beam search) qui s'adaptent à la géométrie du problème.
+
+\begin{table}[H]
+\centering
+\caption{Synthèse comparative des biais inductifs selon la nature des données.}
+\label{tab:transversal}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llll}
+\toprule
+\textbf{Critère} & \textbf{Tabulaire (MLP)} & \textbf{Images (CNN / LeNet)} & \textbf{Séquences (RNN/LSTM/GRU/Seq2Seq)} \\
+\midrule
+Géométrie & Vecteur plat non ordonné & Grille 2D multi-canaux & Chaîne 1D de longueur variable \\
+Dépendance clé & Interactions globales hétérogènes & Corrélations spatiales locales & Dépendances temporelles causales \\
+Biais inductif & Aucune hypothèse spatiale & Localité, partage spatial, pooling & Partage temporel, état caché, portes \\
+Perte / métrique & Cross-entropy ; F1 / préc. / rappel & Cross-entropy ; accuracy / F1 & Cross-entropy masquée ; PPL / BLEU \\
+Preuve expér. & \texttt{xavier} bat rég. log. (+2,5 pts F1) & CNN bat MLP (+1,72 pt, $3{,}8\times$ moins params) & LSTM bat RNN ($-15\,\%$ PPL), beam +7,4\,\% BLEU \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% =====================================================================
+% 7. LIMITES, PERSPECTIVES ET CONCLUSION
+% =====================================================================
+\clearpage
+\section{Limites, perspectives et conclusion}
+
+\textbf{Limites principales.} (i) Partie I : absence de comparaison directe avec des arbres boostés (XGBoost/LightGBM) et de réglage du seuil de décision pour le F1. (ii) Partie II : jeu centré en niveaux de gris ($28\times 28$), sans \texttt{BatchNorm}, connexions résiduelles ni augmentation de données. (iii) Partie III : sous-ensemble de 25\,000 paires courtes ($\le 12$ tokens), tokenisation par mots ($\sim 5\,\%$ d'\texttt{<unk>} FR) et absence d'attention ; BLEU reste une métrique lexicale sensible aux paraphrases valides.
+
+\textbf{Perspectives.} (1) Évaluer des arbres boostés et des \emph{embeddings} catégoriels sur Adult Income ; (2) étendre la vision à CIFAR-10 avec blocs résiduels et augmentation ; (3) intégrer une \textbf{attention de Bahdanau/Luong}, une tokenisation sous-mots (\textbf{BPE}) et une architecture \textbf{Transformer} pour lever le goulot d'étranglement du contexte fixe.
+
+\textbf{Conclusion.} Les objectifs théoriques, méthodologiques et expérimentaux des trois parties sont intégralement remplis, tracés dans \texttt{outputs/}, validés par \textbf{35 tests automatisés} et consolidés dans un notebook exécuté de bout en bout. Les résultats démontrent empiriquement que le choix du biais inductif architectural, la rigueur anti-fuite du prétraitement et la lecture critique des métriques conditionnent directement la performance en deep learning.
+
+% =====================================================================
+% 8. ANNEXE EXPÉRIMENTALE
+% =====================================================================
+\section{Annexe expérimentale}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{part2_cnn/lenet_vs_improved_vs_mlp.png}
+  \caption{Comparaison LeNet, CNN amélioré et MLP sur Fashion-MNIST.}
+\end{minipage}\hfill
+\begin{minipage}{0.48\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{part3_lm/lm_model_comparison.png}
+  \caption{Perplexité et temps d'entraînement des modèles de langage.}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\textwidth]{part4_seq2seq/seq2seq_learning_curves.png}
+\caption{Courbes de perte et de perplexité de validation des modèles Seq2Seq GRU (\texttt{tf=1.0} vs \texttt{tf=0.5}).}
+\end{figure}
+
+\paragraph{Reproductibilité et artefacts du dépôt.}
+\begin{itemize}
+  \item \textbf{Tests automatisés} : \texttt{pytest -q} (35/35 réussis).
+  \item \textbf{Commandes principales} : \texttt{python -m src.part1\_mlp.run --all} $|$ \texttt{python -m src.part2\_cnn.run --all} $|$ \texttt{python -m src.part3\_seq.run\_lm --all} $|$ \texttt{python -m src.part3\_seq.run\_seq2seq --all}.
+  \item \textbf{Notebook \& grille} : \path{notebooks/projet_deep_learning.ipynb} · \path{report/checklist_evaluation.md}.
+  \item \textbf{Tableaux sources} : \path{outputs/tables/{part1_mlp,part2_cnn,part3_lm,part4_seq2seq}/*.csv}.
+\end{itemize}
+
+\end{document}
